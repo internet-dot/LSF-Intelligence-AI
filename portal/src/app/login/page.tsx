@@ -44,67 +44,72 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-brand-500">LSF Builder Pro</h1>
-          <p className="text-gray-500 mt-2">Aceda ao portal de construtores</p>
+    <div className="min-h-screen flex">
+      {/* Left — Branding */}
+      <div className="hidden lg:flex lg:w-1/2 bg-brand-500 items-center justify-center p-12">
+        <div className="max-w-md text-white">
+          <h1 className="text-3xl font-bold">LSF Builder Pro</h1>
+          <p className="mt-4 text-brand-100 text-lg leading-relaxed">
+            O agente IA que qualifica leads, gera orcamentos e planta arquitectonica — tudo automatico, com a sua marca.
+          </p>
+          <div className="mt-10 space-y-4">
+            {['Responde 24/7 via WhatsApp', '497 materiais, precos reais', 'Plantas 2D + Renders 3D'].map((t) => (
+              <div key={t} className="flex items-center gap-3 text-brand-100">
+                <svg className="w-5 h-5 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{t}</span>
+              </div>
+            ))}
+          </div>
         </div>
+      </div>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      {/* Right — Form */}
+      <div className="flex-1 flex items-center justify-center p-6 sm:p-12 bg-surface">
+        <div className="w-full max-w-sm">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-slate-900">
+              {step === 'email' ? 'Entrar' : 'Verificar codigo'}
+            </h2>
+            <p className="text-sm text-slate-500 mt-2">
+              {step === 'email' ? 'Aceda ao portal de construtores' : `Enviamos um codigo para ${email}`}
+            </p>
+          </div>
+
           {step === 'email' ? (
-            <form onSubmit={handleSendCode}>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="seu@email.com"
-                className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
-                required
-              />
-              {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full mt-4 py-3 bg-brand-500 text-white rounded-lg font-medium hover:bg-brand-600 transition-colors disabled:opacity-50"
-              >
+            <form onSubmit={handleSendCode} className="space-y-4">
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
+                <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+                  placeholder="seu@email.com" className="input" required autoFocus />
+              </div>
+              {error && <p className="text-sm text-red-500 flex items-center gap-1.5"><span>⚠</span>{error}</p>}
+              <button type="submit" disabled={loading} className="btn-primary w-full justify-center py-3">
                 {loading ? 'A enviar...' : 'Enviar codigo de acesso'}
               </button>
             </form>
           ) : (
-            <form onSubmit={handleVerify}>
-              <p className="text-sm text-gray-500 mb-4">
-                Enviamos um codigo de 6 digitos para <strong>{email}</strong>
-              </p>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Codigo</label>
-              <input
-                type="text"
-                value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                placeholder="000000"
-                className="w-full px-4 py-3 border border-gray-200 rounded-lg text-center text-2xl tracking-widest focus:outline-none focus:ring-2 focus:ring-brand-500"
-                maxLength={6}
-                required
-              />
-              {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
-              <button
-                type="submit"
-                disabled={loading || code.length !== 6}
-                className="w-full mt-4 py-3 bg-brand-500 text-white rounded-lg font-medium hover:bg-brand-600 transition-colors disabled:opacity-50"
-              >
+            <form onSubmit={handleVerify} className="space-y-4">
+              <div>
+                <label htmlFor="code" className="block text-sm font-medium text-slate-700 mb-1.5">Codigo de 6 digitos</label>
+                <input id="code" type="text" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="000000" className="input text-center text-2xl tracking-[0.3em] font-bold" maxLength={6} required autoFocus />
+              </div>
+              {error && <p className="text-sm text-red-500 flex items-center gap-1.5"><span>⚠</span>{error}</p>}
+              <button type="submit" disabled={loading || code.length !== 6} className="btn-primary w-full justify-center py-3">
                 {loading ? 'A verificar...' : 'Entrar'}
               </button>
-              <button type="button" onClick={() => { setStep('email'); setCode(''); setError('') }} className="w-full mt-2 py-2 text-sm text-gray-500 hover:text-gray-700">
+              <button type="button" onClick={() => { setStep('email'); setCode(''); setError('') }} className="btn-ghost w-full justify-center">
                 Usar outro email
               </button>
             </form>
           )}
-        </div>
 
-        <p className="text-center text-sm text-gray-500 mt-6">
-          Nao tem conta? <Link href="/registar" className="text-brand-500 hover:underline">Registar gratis</Link>
-        </p>
+          <p className="text-center text-sm text-slate-400 mt-8">
+            Nao tem conta? <Link href="/registar" className="text-brand-600 font-medium hover:underline">Registar gratis</Link>
+          </p>
+        </div>
       </div>
     </div>
   )

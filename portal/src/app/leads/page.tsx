@@ -8,115 +8,142 @@ export default function LeadsPage() {
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
   const [selected, setSelected] = useState<any>(null)
+  const [detailLoading, setDetailLoading] = useState(false)
 
   useEffect(() => {
     api.getLeads().then((r) => { setLeads(r.items); setTotal(r.total) }).finally(() => setLoading(false))
   }, [])
 
   const openLead = async (id: number) => {
-    const data = await api.getLead(id)
-    setSelected(data)
+    setDetailLoading(true)
+    try {
+      const data = await api.getLead(id)
+      setSelected(data)
+    } catch { }
+    finally { setDetailLoading(false) }
   }
+
+  const scoreColor = (s: number) => s >= 7 ? 'bg-green-50 text-green-700' : s >= 4 ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-500'
 
   return (
     <PortalLayout>
-      <div className="max-w-6xl">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">Leads</h2>
-          <span className="text-sm text-gray-500">{total} total</span>
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Leads</h2>
+            <p className="text-sm text-slate-400 mt-1">{total} leads no total</p>
+          </div>
         </div>
 
         {loading ? (
-          <div className="space-y-2">{[1,2,3,4,5].map(i => <div key={i} className="h-14 bg-gray-100 rounded-lg animate-pulse" />)}</div>
+          <div className="card !p-0 overflow-hidden">
+            {[1, 2, 3, 4, 5].map(i => (
+              <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-slate-50 animate-pulse">
+                <div className="w-8 h-8 bg-slate-100 rounded-full" />
+                <div className="flex-1 space-y-1.5">
+                  <div className="h-3 bg-slate-100 rounded w-32" />
+                  <div className="h-2 bg-slate-50 rounded w-48" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : leads.length === 0 ? (
+          <div className="card text-center py-16">
+            <div className="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">👥</div>
+            <h3 className="text-base font-semibold text-slate-900">Sem leads ainda</h3>
+            <p className="text-sm text-slate-500 mt-2 max-w-xs mx-auto">Os leads aparecem aqui quando o agente IA receber a primeira mensagem no WhatsApp.</p>
+          </div>
         ) : (
-          <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-            <table className="w-full text-sm">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="px-4 py-3 text-left text-gray-500 font-medium">Nome</th>
-                  <th className="px-4 py-3 text-left text-gray-500 font-medium">Telefone</th>
-                  <th className="px-4 py-3 text-left text-gray-500 font-medium">Tipologia</th>
-                  <th className="px-4 py-3 text-left text-gray-500 font-medium">Area</th>
-                  <th className="px-4 py-3 text-left text-gray-500 font-medium">Zona</th>
-                  <th className="px-4 py-3 text-left text-gray-500 font-medium">Score</th>
-                  <th className="px-4 py-3 text-left text-gray-500 font-medium">Data</th>
-                  <th className="px-4 py-3 text-left text-gray-500 font-medium">Proj.</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-50">
-                {leads.map((l: any) => (
-                  <tr key={l.id} onClick={() => openLead(l.id)} className="hover:bg-gray-50 cursor-pointer">
-                    <td className="px-4 py-3 font-medium text-gray-900">{l.nome || 'Sem nome'}</td>
-                    <td className="px-4 py-3 text-gray-500">{l.telefone}</td>
-                    <td className="px-4 py-3 text-gray-700">{l.tipologia || '-'}</td>
-                    <td className="px-4 py-3 text-gray-700">{l.tamanho_desejado_m2 ? `${l.tamanho_desejado_m2} m2` : '-'}</td>
-                    <td className="px-4 py-3 text-gray-500">{l.zona || '-'}</td>
-                    <td className="px-4 py-3">
-                      {l.score ? (
-                        <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${
-                          l.score >= 7 ? 'bg-green-50 text-green-600' :
-                          l.score >= 4 ? 'bg-yellow-50 text-yellow-600' :
-                          'bg-gray-100 text-gray-500'
-                        }`}>{l.score}</span>
-                      ) : '-'}
-                    </td>
-                    <td className="px-4 py-3 text-gray-500 text-xs">{l.data_entrada ? new Date(l.data_entrada).toLocaleDateString('pt') : '-'}</td>
-                    <td className="px-4 py-3 text-gray-700">{l.num_projetos || 0}</td>
+          <div className="card overflow-hidden !p-0">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm min-w-[700px]">
+                <thead>
+                  <tr className="border-b border-slate-100">
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Nome</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Telefone</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Tipologia</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Area</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Score</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Data</th>
                   </tr>
-                ))}
-                {leads.length === 0 && (
-                  <tr><td colSpan={8} className="px-4 py-8 text-center text-gray-400">Sem leads ainda</td></tr>
-                )}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-50">
+                  {leads.map((l: any) => (
+                    <tr key={l.id} onClick={() => openLead(l.id)} className="hover:bg-brand-50/30 cursor-pointer transition-colors">
+                      <td className="px-4 py-3">
+                        <div className="font-medium text-slate-900">{l.nome || 'Sem nome'}</div>
+                        {l.zona && <div className="text-xs text-slate-400">{l.zona}</div>}
+                      </td>
+                      <td className="px-4 py-3 text-slate-500 font-mono text-xs">{l.telefone}</td>
+                      <td className="px-4 py-3 text-slate-700">{l.tipologia || '-'}</td>
+                      <td className="px-4 py-3 text-slate-700">{l.tamanho_desejado_m2 ? `${l.tamanho_desejado_m2} m²` : '-'}</td>
+                      <td className="px-4 py-3">{l.score ? <span className={`badge ${scoreColor(l.score)}`}>{l.score}</span> : <span className="text-slate-300">-</span>}</td>
+                      <td className="px-4 py-3 text-slate-400 text-xs">{l.data_entrada ? new Date(l.data_entrada).toLocaleDateString('pt') : '-'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
-        {/* Lead Detail Modal */}
+        {/* Lead Detail Sheet */}
         {selected && (
-          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setSelected(null)}>
-            <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto p-8" onClick={e => e.stopPropagation()}>
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl font-bold">{selected.lead?.nome || 'Lead'}</h3>
-                <button onClick={() => setSelected(null)} className="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+          <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true">
+            <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setSelected(null)} />
+            <div className="relative w-full max-w-lg bg-white shadow-2xl overflow-y-auto animate-slide-up">
+              <div className="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between z-10">
+                <h3 className="text-lg font-bold text-slate-900">{selected.lead?.nome || 'Lead'}</h3>
+                <button onClick={() => setSelected(null)} className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors" aria-label="Fechar">
+                  <svg className="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 text-sm mb-6">
-                <div><span className="text-gray-500">Telefone:</span> <span className="font-medium">{selected.lead?.telefone}</span></div>
-                <div><span className="text-gray-500">Email:</span> <span className="font-medium">{selected.lead?.email || '-'}</span></div>
-                <div><span className="text-gray-500">Tipologia:</span> <span className="font-medium">{selected.lead?.tipologia || '-'}</span></div>
-                <div><span className="text-gray-500">Area:</span> <span className="font-medium">{selected.lead?.tamanho_desejado_m2 || '-'} m2</span></div>
-                <div><span className="text-gray-500">Zona:</span> <span className="font-medium">{selected.lead?.zona || '-'}</span></div>
-                <div><span className="text-gray-500">Fase:</span> <span className="font-medium">{selected.lead?.fase_projeto || '-'}</span></div>
+              <div className="p-6 space-y-6">
+                <div className="grid grid-cols-2 gap-3 text-sm">
+                  {[
+                    ['Telefone', selected.lead?.telefone],
+                    ['Email', selected.lead?.email],
+                    ['Tipologia', selected.lead?.tipologia],
+                    ['Area', selected.lead?.tamanho_desejado_m2 ? `${selected.lead.tamanho_desejado_m2} m²` : null],
+                    ['Zona', selected.lead?.zona],
+                    ['Fase', selected.lead?.fase_projeto],
+                  ].map(([label, val]) => (
+                    <div key={label as string}>
+                      <span className="text-xs text-slate-400 uppercase tracking-wide">{label}</span>
+                      <p className="text-slate-900 font-medium mt-0.5">{val || '-'}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {selected.projetos?.length > 0 && (
+                  <div>
+                    <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Projectos ({selected.projetos.length})</h4>
+                    <div className="space-y-2">
+                      {selected.projetos.map((p: any) => (
+                        <div key={p.id} className="bg-slate-50 rounded-lg p-3 text-sm">
+                          <span className="font-medium text-slate-900">{p.nome_projeto || p.tipo_obra || 'Projecto'}</span>
+                          <span className="text-slate-400 ml-2">{p.tipologia} {p.area_m2}m²</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {selected.creditos_gastos?.length > 0 && (
+                  <div>
+                    <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Creditos gastos</h4>
+                    <div className="space-y-1">
+                      {selected.creditos_gastos.map((c: any, i: number) => (
+                        <div key={i} className="flex justify-between text-sm py-1">
+                          <span className="text-slate-500">{c.accao}</span>
+                          <span className="text-red-500 font-medium">{c.creditos} cr.</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
-
-              {selected.projetos?.length > 0 && (
-                <div className="mb-6">
-                  <h4 className="font-medium text-gray-900 mb-2">Projectos ({selected.projetos.length})</h4>
-                  <div className="space-y-2">
-                    {selected.projetos.map((p: any) => (
-                      <div key={p.id} className="bg-gray-50 rounded-lg p-3 text-sm">
-                        <span className="font-medium">{p.nome_projeto || p.tipo_obra || 'Projecto'}</span>
-                        <span className="text-gray-500 ml-2">{p.tipologia} {p.area_m2}m2</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {selected.creditos_gastos?.length > 0 && (
-                <div>
-                  <h4 className="font-medium text-gray-900 mb-2">Creditos gastos</h4>
-                  <div className="space-y-1">
-                    {selected.creditos_gastos.map((c: any, i: number) => (
-                      <div key={i} className="flex justify-between text-sm text-gray-500">
-                        <span>{c.accao}</span>
-                        <span className="text-red-500">{c.creditos} cr.</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         )}

@@ -28,47 +28,65 @@ export default function RegisterPage() {
   const update = (field: string, value: string) => setForm((f) => ({ ...f, [field]: value }))
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-brand-500">LSF Builder Pro</h1>
-          <p className="text-gray-500 mt-2">Crie a sua conta — 500 creditos gratis</p>
+    <div className="min-h-screen flex">
+      {/* Left — Branding */}
+      <div className="hidden lg:flex lg:w-1/2 bg-brand-500 items-center justify-center p-12">
+        <div className="max-w-md text-white">
+          <h1 className="text-3xl font-bold">LSF Builder Pro</h1>
+          <p className="mt-4 text-brand-100 text-lg leading-relaxed">
+            Junte-se a plataforma que esta a transformar a construcao LSF em Portugal.
+          </p>
+          <div className="mt-10 bg-white/10 backdrop-blur-sm rounded-xl p-6">
+            <div className="text-4xl font-bold">500</div>
+            <div className="text-brand-100 mt-1">creditos gratis para comecar</div>
+            <div className="mt-4 space-y-2 text-sm text-brand-100">
+              <p>= 500 mensagens WhatsApp</p>
+              <p>= 10 orcamentos completos</p>
+              <p>= 6 plantas 2D</p>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      {/* Right — Form */}
+      <div className="flex-1 flex items-center justify-center p-6 sm:p-12 bg-surface">
+        <div className="w-full max-w-sm">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-slate-900">Criar conta</h2>
+            <p className="text-sm text-slate-500 mt-2">500 creditos gratis. 14 dias de trial. Sem cartao.</p>
+          </div>
+
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Nome da empresa *</label>
-              <input type="text" value={form.nome_empresa} onChange={(e) => update('nome_empresa', e.target.value)}
-                placeholder="Ex: Construcoes Silva Lda" className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" required />
+              <label htmlFor="empresa" className="block text-sm font-medium text-slate-700 mb-1.5">Nome da empresa *</label>
+              <input id="empresa" type="text" value={form.nome_empresa} onChange={(e) => update('nome_empresa', e.target.value)}
+                placeholder="Ex: Construcoes Silva Lda" className="input" required autoFocus />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
-              <input type="email" value={form.email} onChange={(e) => update('email', e.target.value)}
-                placeholder="seu@email.com" className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" required />
+              <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1.5">Email *</label>
+              <input id="email" type="email" value={form.email} onChange={(e) => update('email', e.target.value)}
+                placeholder="seu@email.com" className="input" required />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Telefone *</label>
-              <input type="tel" value={form.telefone} onChange={(e) => update('telefone', e.target.value)}
-                placeholder="+351 9XX XXX XXX" className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" required />
+              <label htmlFor="telefone" className="block text-sm font-medium text-slate-700 mb-1.5">Telefone *</label>
+              <input id="telefone" type="tel" value={form.telefone} onChange={(e) => update('telefone', e.target.value)}
+                placeholder="+351 9XX XXX XXX" className="input" required />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">NIF (opcional)</label>
-              <input type="text" value={form.nif} onChange={(e) => update('nif', e.target.value)}
-                placeholder="999 999 999" className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <label htmlFor="nif" className="block text-sm font-medium text-slate-700 mb-1.5">NIF <span className="text-slate-400 font-normal">(opcional)</span></label>
+              <input id="nif" type="text" value={form.nif} onChange={(e) => update('nif', e.target.value)}
+                placeholder="999 999 999" className="input" />
             </div>
-            {error && <p className="text-red-500 text-sm">{error}</p>}
-            <button type="submit" disabled={loading}
-              className="w-full py-3 bg-brand-500 text-white rounded-lg font-medium hover:bg-brand-600 transition-colors disabled:opacity-50">
+            {error && <p className="text-sm text-red-500 flex items-center gap-1.5"><span>⚠</span>{error}</p>}
+            <button type="submit" disabled={loading} className="btn-primary w-full justify-center py-3">
               {loading ? 'A criar conta...' : 'Criar Conta Gratis'}
             </button>
           </form>
-          <p className="text-xs text-gray-400 text-center mt-4">14 dias de trial. Sem cartao de credito.</p>
-        </div>
 
-        <p className="text-center text-sm text-gray-500 mt-6">
-          Ja tem conta? <Link href="/login" className="text-brand-500 hover:underline">Entrar</Link>
-        </p>
+          <p className="text-center text-sm text-slate-400 mt-8">
+            Ja tem conta? <Link href="/login" className="text-brand-600 font-medium hover:underline">Entrar</Link>
+          </p>
+        </div>
       </div>
     </div>
   )

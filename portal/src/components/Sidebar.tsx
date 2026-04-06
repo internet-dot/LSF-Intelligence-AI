@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAuth } from '@/lib/auth-context'
+import { useState } from 'react'
 import clsx from 'clsx'
 
 const nav = [
@@ -15,23 +16,25 @@ const nav = [
 export default function Sidebar() {
   const pathname = usePathname()
   const { tenant, logout } = useAuth()
+  const [open, setOpen] = useState(false)
 
-  return (
-    <aside className="w-64 bg-white border-r border-gray-200 min-h-screen flex flex-col">
-      <div className="p-6 border-b border-gray-100">
-        <h1 className="text-xl font-bold text-brand-500">LSF Builder Pro</h1>
-        <p className="text-sm text-gray-500 mt-1 truncate">{tenant?.nome_empresa}</p>
+  const navContent = (
+    <>
+      <div className="p-5 border-b border-slate-100">
+        <h1 className="text-lg font-bold text-brand-500">LSF Builder Pro</h1>
+        <p className="text-xs text-slate-400 mt-1 truncate">{tenant?.nome_empresa}</p>
       </div>
-      <nav className="flex-1 p-4 space-y-1">
+      <nav className="flex-1 p-3 space-y-0.5">
         {nav.map((item) => (
           <Link
             key={item.href}
             href={item.href}
+            onClick={() => setOpen(false)}
             className={clsx(
-              'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+              'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150',
               pathname === item.href
-                ? 'bg-brand-50 text-brand-600'
-                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                ? 'bg-brand-50 text-brand-600 shadow-sm'
+                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
             )}
           >
             <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
@@ -41,11 +44,46 @@ export default function Sidebar() {
           </Link>
         ))}
       </nav>
-      <div className="p-4 border-t border-gray-100">
-        <button onClick={logout} className="w-full text-left px-3 py-2 text-sm text-gray-500 hover:text-red-600 transition-colors">
+      <div className="p-3 border-t border-slate-100">
+        <button onClick={logout} className="w-full text-left px-3 py-2.5 text-sm text-slate-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-all duration-150">
           Sair
         </button>
       </div>
-    </aside>
+    </>
+  )
+
+  return (
+    <>
+      {/* Mobile hamburger */}
+      <button
+        onClick={() => setOpen(true)}
+        className="lg:hidden fixed top-3 left-3 z-50 p-2 bg-white rounded-lg shadow-md border border-slate-200"
+        aria-label="Abrir menu"
+      >
+        <svg className="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      {/* Mobile overlay */}
+      {open && (
+        <div className="lg:hidden fixed inset-0 z-40 flex">
+          <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <aside className="relative w-64 bg-white flex flex-col shadow-xl animate-slide-up z-50">
+            <button onClick={() => setOpen(false)} className="absolute top-3 right-3 p-1.5 text-slate-400 hover:text-slate-600" aria-label="Fechar menu">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            {navContent}
+          </aside>
+        </div>
+      )}
+
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:flex w-64 bg-white border-r border-slate-100 min-h-screen flex-col flex-shrink-0">
+        {navContent}
+      </aside>
+    </>
   )
 }
