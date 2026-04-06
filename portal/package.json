@@ -12,9 +12,9 @@
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@stripe/stripe-js": "^4.11.0",
-    "recharts": "^2.14.1",
-    "lucide-react": "^0.468.0",
+    "@stripe/stripe-js": "^2.4.0",
+    "recharts": "^2.13.0",
+    "lucide-react": "^0.460.0",
     "clsx": "^2.1.1"
   },
   "devDependencies": {
