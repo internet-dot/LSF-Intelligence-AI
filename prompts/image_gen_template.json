@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "name": "Visual Hook - Gerador de Plantas 2D",
+  "description": "Template de prompt para DALL-E 3 gerar esboços arquitetónicos estilo blueprint",
+  
+  "base_prompt": "Architectural floor plan sketch, top-down view, blueprint style, blue ink on white paper, professional architect drawing. Clean lines, high contrast, minimalist style. Scale bar included. North arrow indicator.",
+  
+  "style_modifiers": {
+    "blueprint": "Blueprint style, technical drawing, grid paper background, measurement annotations",
+    "sketch": "Hand-drawn sketch style, pencil strokes, architect's initial concept",
+    "modern": "Clean modern aesthetic, minimal annotations, emphasis on open spaces",
+    "technical": "Detailed technical drawing, wall thickness shown, door swings indicated"
+  },
+  
+  "template_dinamico": "Architectural floor plan sketch, top-down view, blueprint style, blue ink on white paper.\n\nProject: {{tipologia}} house, {{area_m2}}sqm, {{pisos}} floor(s).\nLayout: {{formato}} shape.\nFeatures: {{extras_lista}}.\n\nProfessional architect drawing, clean lines, high contrast, scale 1:100.",
+  
+  "examples": [
+    {
+      "input": {
+        "tipologia": "T3",
+        "formato": "L-shaped",
+        "area_m2": 170,
+        "pisos": 1,
+        "extras": ["piscina", "garagem"]
+      },
+      "prompt_gerado": "Architectural floor plan sketch, top-down view, blueprint style, blue ink on white paper.\n\nProject: T3 house, 170sqm, 1 floor.\nLayout: L-shaped configuration.\nRooms: 3 bedrooms, 2 bathrooms, open plan living and kitchen.\nFeatures: swimming pool in courtyard, attached garage.\n\nProfessional architect drawing, clean lines, high contrast, scale 1:100."
+    },
+    {
+      "input": {
+        "tipologia": "T4",
+        "formato": "rectangular",
+        "area_m2": 220,
+        "pisos": 2,
+        "extras": ["varanda", "suite"]
+      },
+      "prompt_gerado": "Architectural floor plan sketch, top-down view, blueprint style, blue ink on white paper.\n\nProject: T4 house, 220sqm, 2 floors (show both levels).\nLayout: Rectangular footprint.\nGround floor: Living, dining, kitchen, WC.\nFirst floor: Master suite, 3 bedrooms, bathroom, balcony.\n\nProfessional architect drawing, clean lines, high contrast, scale 1:100."
+    }
+  ],
+  
+  "negative_prompt": "photorealistic, 3D render, furniture, people, colors other than blue and white, messy, low quality, blurry",
+  
+  "openai_settings": {
+    "model": "dall-e-3",
+    "size": "1024x1024",
+    "quality": "hd",
+    "style": "natural"
+  },
+
+  "n8n_code_node": "// Código para o Code Node do n8n\n// Input: $json.visual_description (do agente AI)\n\nconst visual = $json.visual_description || {};\n\nconst tipologia = visual.tipologia || 'T3';\nconst formato = visual.formato || 'rectangular';\nconst area = visual.area_m2 || 150;\nconst pisos = visual.pisos || 1;\nconst extras = visual.extras || [];\n\nlet extras_text = extras.length > 0 ? `Features: ${extras.join(', ')}.` : '';\n\nconst prompt = `Architectural floor plan sketch, top-down view, blueprint style, blue ink on white paper.\n\nProject: ${tipologia} house, ${area}sqm, ${pisos} floor(s).\nLayout: ${formato} shape.\n${extras_text}\n\nProfessional architect drawing, clean lines, high contrast, scale 1:100.`;\n\nreturn {\n  prompt: prompt,\n  negative_prompt: 'photorealistic, 3D render, furniture, people',\n  size: '1024x1024',\n  quality: 'hd'\n};",
+
+  "whatsapp_copy": "Olá {{nome}}! 👋\n\nEstava a rever o nosso papo sobre o {{tipologia}} em {{formato}}...\nPedi para nossa IA gerar um esboço rápido de como ficaria a implantação.\n\n[IMAGEM]\n\nOlha como os espaços encaixam bem! 🏠\n\nPara avançarmos para o projeto técnico com planta completa:\n👉 {{link_viabilidade}}"
+}

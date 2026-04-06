@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Orcamento LSF - T3 150m2 - Gama Media</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  @page { margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; font-size: 11px; color: #2d3436; background: #fff; line-height: 1.5; }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #0a1628 0%, #1a2744 50%, #243b6e 100%); color: white; padding: 28px 35px; display: flex; align-items: center; justify-content: space-between; }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .header-brand { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+  .header-brand span { color: #64b5f6; }
+  .header-title { border-left: 2px solid rgba(255,255,255,0.3); padding-left: 18px; }
+  .header-title h1 { font-size: 18px; font-weight: 700; letter-spacing: 2px; margin-bottom: 2px; }
+  .header-title p { font-size: 11px; opacity: 0.7; font-weight: 300; letter-spacing: 1px; }
+  .header-ref { text-align: right; font-size: 10px; opacity: 0.8; }
+  .header-ref p { margin: 2px 0; }
+  .header-ref .ref-num { font-size: 13px; font-weight: 600; color: #64b5f6; }
+
+  /* HIGHLIGHT BOXES */
+  .highlights { display: flex; justify-content: center; gap: 12px; margin: 20px 35px 15px 35px; }
+  .hbox { flex: 1; background: linear-gradient(135deg, #0a1628, #1a2744); color: white; padding: 14px 16px; border-radius: 8px; text-align: center; }
+  .hbox .val { font-size: 15px; font-weight: 700; color: #64b5f6; margin-bottom: 2px; }
+  .hbox .lbl { font-size: 9px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* SECTIONS */
+  .section { margin: 0 35px 12px 35px; }
+  .section-title { color: #1a2744; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 2px solid #64b5f6; display: inline-block; }
+
+  /* INFO GRID */
+  .info-grid { display: flex; gap: 0; margin-bottom: 15px; border: 1px solid #e0e6ed; border-radius: 8px; overflow: hidden; }
+  .info-box { flex: 1; padding: 14px 18px; }
+  .info-box + .info-box { border-left: 1px solid #e0e6ed; }
+  .info-box h3 { color: #1a2744; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 2px solid #64b5f6; display: inline-block; }
+  .info-box p { font-size: 11px; margin: 4px 0; color: #555; }
+  .info-box p strong { color: #2d3436; min-width: 100px; display: inline-block; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 10px; margin-bottom: 10px; }
+  thead th { background: #1a2744; color: white; padding: 10px 10px; text-align: left; font-weight: 600; font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 7px 10px; border-bottom: 1px solid #f0f2f5; }
+  .r { text-align: right; }
+  .c { text-align: center; }
+  .bold { font-weight: 600; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .cat-header td { background: #eef2f7 !important; font-weight: 700; color: #1a2744; font-size: 11px; padding: 9px 10px; border-bottom: 2px solid #d0d8e4; letter-spacing: 0.3px; }
+  .cat-subtotal td { background: #f8f9fb !important; font-weight: 600; color: #1a2744; border-top: 1px solid #c8d0dc; font-size: 10px; }
+
+  /* RESUMO */
+  .resumo-wrap { display: flex; justify-content: flex-end; margin: 5px 0 15px 0; }
+  .resumo { width: 340px; background: linear-gradient(135deg, #0a1628 0%, #1a2744 100%); color: white; border-radius: 8px; padding: 20px 25px; }
+  .resumo-item { display: flex; justify-content: space-between; padding: 6px 0; font-size: 11px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .resumo-item span:first-child { opacity: 0.8; }
+  .resumo-total { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 12px; border-top: 2px solid #64b5f6; font-size: 16px; font-weight: 700; }
+  .resumo-total .val { color: #64b5f6; }
+  .resumo-m2 { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; opacity: 0.7; }
+
+  /* NOTAS */
+  .notas { padding: 14px 18px; background: #f8f9fb; border: 1px solid #e0e6ed; border-radius: 8px; font-size: 9px; color: #666; }
+  .notas p { margin: 3px 0; }
+  .notas strong { color: #444; }
+
+  /* FOOTER */
+  .footer { margin-top: 20px; padding: 15px 0; border-top: 2px solid #1a2744; display: flex; align-items: center; justify-content: space-between; }
+  .footer-brand { font-size: 10px; color: #666; line-height: 1.6; }
+  .footer-brand strong { color: #1a2744; font-size: 11px; }
+  .footer-right { text-align: right; font-size: 9px; color: #999; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-brand">OBRAS<span>NET</span></div>
+    <div class="header-title">
+      <h1>ORCAMENTO DE CONSTRUCAO LSF</h1>
+      <p>Construcao LSF - Light Steel Frame</p>
+    </div>
+  </div>
+  <div class="header-ref">
+    <p class="ref-num">ORC-2026-0042</p>
+    <p>Data: 24/02/2026</p>
+    <p>Validade: 30 dias</p>
+  </div>
+</div>
+
+<!-- HIGHLIGHT BOXES -->
+<div class="highlights">
+  <div class="hbox"><div class="val">253 477,32 &euro;</div><div class="lbl">Valor Total</div></div>
+  <div class="hbox"><div class="val">17 capitulos</div><div class="lbl">Categorias</div></div>
+  <div class="hbox"><div class="val">T3 ~ 150 m&sup2;</div><div class="lbl">Tipologia</div></div>
+  <div class="hbox"><div class="val">Gama M&eacute;dia</div><div class="lbl">Acabamento</div></div>
+</div>
+
+<!-- INFO SECTION -->
+<div class="section">
+  <div class="info-grid">
+    <div class="info-box">
+      <h3>Dados do Projecto</h3>
+      <p><strong>Tipo de Obra:</strong> Habitacao</p>
+      <p><strong>Tipologia:</strong> T3 - Moradia Unifamiliar</p>
+      <p><strong>Area:</strong> 150 m&sup2;</p>
+      <p><strong>Acabamento:</strong> Gama M&eacute;dia</p>
+      <p><strong>Sistema:</strong> LSF - Light Steel Frame</p>
+    </div>
+    <div class="info-box">
+      <h3>Condicoes</h3>
+      <p><strong>Margem:</strong> 35%</p>
+      <p><strong>IVA:</strong> 23%</p>
+      <p><strong>Validade:</strong> 30 dias</p>
+      <p><strong>Prazo execucao:</strong> 4-5 meses</p>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="section">
+  <h2 class="section-title">Mapa de Quantidades e Precos</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:35%">Descricao</th>
+        <th class="c" style="width:8%">Un.</th>
+        <th class="r" style="width:8%">Qtd.</th>
+        <th class="r" style="width:12%">Material</th>
+        <th class="r" style="width:12%">M.O.</th>
+        <th class="r" style="width:8%">Desp.</th>
+        <th class="r" style="width:17%">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>1. MOVIMENTO DE TERRAS</strong></td>
+        <td class="r bold">3 700,00 &euro;</td>
+    </tr>
+        <tr>
+            <td>Aterro compactado com materiais seleccionados (material + maquina + operador)</td>
+            <td class="c">m2</td>
+            <td class="r">100</td>
+            <td class="r">4,00 &euro;</td>
+            <td class="r">8,00 &euro;</td>
+            <td class="r">0%</td>
+            <td class="r bold">1 200,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Escavacao mecanica para caboucos fundacao</td>
+            <td class="c">m2</td>
+            <td class="r">150</td>
+            <td class="r">0,00 &euro;</td>
+            <td class="r">15,00 &euro;</td>
+            <td class="r">0%</td>
+            <td class="r bold">2 250,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Transporte de terras sobrantes a vazadouro autorizado (camiao + taxa)</td>
+            <td class="c">m2</td>
+            <td class="r">50</td>
+            <td class="r">2,00 &euro;</td>
+            <td class="r">3,00 &euro;</td>
+            <td class="r">0%</td>
+            <td class="r bold">250,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Movimento de Terras</td>
+        <td class="r bold">3 700,00 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>2. FUNDACOES</strong></td>
+        <td class="r bold">17 749,50 &euro;</td>
+    </tr>
+        <tr>
+            <td>Impermeabilizacao perimetro paredes exteriores e interiores com tela asfaltica betuminosa</td>
+            <td class="c">m2</td>
+            <td class="r">80</td>
+            <td class="r">8,00 &euro;</td>
+            <td class="r">6,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">1 152,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Laje ensoleiramento geral betao armado C25/30 com malha electrosoldada e acabamento</td>
+            <td class="c">m2</td>
+            <td class="r">150</td>
+            <td class="r">65,00 &euro;</td>
+            <td class="r">38,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">15 937,50 &euro;</td>
+        </tr>
+        <tr>
+            <td>Viga de fundacao 20x30cm perimetro paredes exteriores e interiores em betao armado C25/30 incluindo cofragem e armadura</td>
+            <td class="c">m3</td>
+            <td class="r">8</td>
+            <td class="r">50,00 &euro;</td>
+            <td class="r">30,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">660,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Fundacoes</td>
+        <td class="r bold">17 749,50 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>3. ESTRUTURA LSF</strong></td>
+        <td class="r bold">30 941,20 &euro;</td>
+    </tr>
+        <tr>
+            <td>Estrutura LSF cobertura perfis aco galvanizado (asnas+madres+contraventamento)</td>
+            <td class="c">m2</td>
+            <td class="r">160</td>
+            <td class="r">48,00 &euro;</td>
+            <td class="r">32,00 &euro;</td>
+            <td class="r">3%</td>
+            <td class="r bold">13 030,40 &euro;</td>
+        </tr>
+        <tr>
+            <td>Estrutura LSF paredes exteriores perfis aco galvanizado S350GD+Z275 (montantes+travessas+reforcos)</td>
+            <td class="c">m2</td>
+            <td class="r">180</td>
+            <td class="r">42,00 &euro;</td>
+            <td class="r">28,00 &euro;</td>
+            <td class="r">3%</td>
+            <td class="r bold">12 826,80 &euro;</td>
+        </tr>
+        <tr>
+            <td>Estrutura LSF paredes interiores perfis aco galvanizado C90 (montantes+travessas divisorias)</td>
+            <td class="c">m2</td>
+            <td class="r">100</td>
+            <td class="r">28,00 &euro;</td>
+            <td class="r">22,00 &euro;</td>
+            <td class="r">3%</td>
+            <td class="r bold">5 084,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Estrutura LSF</td>
+        <td class="r bold">30 941,20 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>4. ISOLAMENTO</strong></td>
+        <td class="r bold">17 384,00 &euro;</td>
+    </tr>
+        <tr>
+            <td>ETICS - Sistema de isolamento termico pelo exterior</td>
+            <td class="c">m&sup2;</td>
+            <td class="r">180</td>
+            <td class="r">35,00 &euro;</td>
+            <td class="r">20,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">10 215,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Isolamento acustico la mineral 50mm (paredes interiores)</td>
+            <td class="c">m2</td>
+            <td class="r">200</td>
+            <td class="r">5,50 &euro;</td>
+            <td class="r">4,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">1 955,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Isolamento la rocha 100mm cobertura</td>
+            <td class="c">m2</td>
+            <td class="r">160</td>
+            <td class="r">8,00 &euro;</td>
+            <td class="r">4,50 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">2 064,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Poliestireno expandido EPS 60mm</td>
+            <td class="c">m2</td>
+            <td class="r">280</td>
+            <td class="r">5,00 &euro;</td>
+            <td class="r">6,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">3 150,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Isolamento</td>
+        <td class="r bold">17 384,00 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>5. COBERTURA</strong></td>
+        <td class="r bold">11 920,40 &euro;</td>
+    </tr>
+        <tr>
+            <td>Caleira aluminio lacado 125mm</td>
+            <td class="c">ml</td>
+            <td class="r">30</td>
+            <td class="r">15,00 &euro;</td>
+            <td class="r">10,00 &euro;</td>
+            <td class="r">8%</td>
+            <td class="r bold">786,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Estrutura secundaria cobertura (varas, ripas, contra-ripas, fixacoes)</td>
+            <td class="c">m2</td>
+            <td class="r">160</td>
+            <td class="r">22,00 &euro;</td>
+            <td class="r">18,00 &euro;</td>
+            <td class="r">8%</td>
+            <td class="r bold">6 681,60 &euro;</td>
+        </tr>
+        <tr>
+            <td>Rufos em aluminio lacado</td>
+            <td class="c">ml</td>
+            <td class="r">20</td>
+            <td class="r">28,00 &euro;</td>
+            <td class="r">10,00 &euro;</td>
+            <td class="r">8%</td>
+            <td class="r bold">804,80 &euro;</td>
+        </tr>
+        <tr>
+            <td>Telha ceramica tipo Lusa incluindo fixacao</td>
+            <td class="c">m&sup2;</td>
+            <td class="r">160</td>
+            <td class="r">10,00 &euro;</td>
+            <td class="r">12,00 &euro;</td>
+            <td class="r">8%</td>
+            <td class="r bold">3 648,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Cobertura</td>
+        <td class="r bold">11 920,40 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>6. IMPERMEABILIZACAO</strong></td>
+        <td class="r bold">4 985,00 &euro;</td>
+    </tr>
+        <tr>
+            <td>Tela betuminosa asfaltica impermeabilizacao polyester</td>
+            <td class="c">m2</td>
+            <td class="r">160</td>
+            <td class="r">4,00 &euro;</td>
+            <td class="r">12,00 &euro;</td>
+            <td class="r">10%</td>
+            <td class="r bold">2 624,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Membrana elastica impermeabilizacao paredes WC, varanda e zonas humidas interiores</td>
+            <td class="c">un</td>
+            <td class="r">15</td>
+            <td class="r">50,00 &euro;</td>
+            <td class="r">8,00 &euro;</td>
+            <td class="r">10%</td>
+            <td class="r bold">945,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Membrana respiravel / para-vento</td>
+            <td class="c">m2</td>
+            <td class="r">160</td>
+            <td class="r">3,50 &euro;</td>
+            <td class="r">5,00 &euro;</td>
+            <td class="r">10%</td>
+            <td class="r bold">1 416,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Impermeabilizacao</td>
+        <td class="r bold">4 985,00 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>7. REVESTIMENTOS</strong></td>
+        <td class="r bold">11 626,10 &euro;</td>
+    </tr>
+        <tr>
+            <td>Placa de gesso cartonado fire 15mm 2500 Progyp</td>
+            <td class="c">m2</td>
+            <td class="r">350</td>
+            <td class="r">4,00 &euro;</td>
+            <td class="r">8,00 &euro;</td>
+            <td class="r">10%</td>
+            <td class="r bold">4 340,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Placa gesso cartonado hidrofugada resistente humidade</td>
+            <td class="c">un</td>
+            <td class="r">30</td>
+            <td class="r">7,70 &euro;</td>
+            <td class="r">10,00 &euro;</td>
+            <td class="r">10%</td>
+            <td class="r bold">554,10 &euro;</td>
+        </tr>
+        <tr>
+            <td>Placa OSB3 18mm (2500x1250)</td>
+            <td class="c">m2</td>
+            <td class="r">150</td>
+            <td class="r">10,00 &euro;</td>
+            <td class="r">7,00 &euro;</td>
+            <td class="r">10%</td>
+            <td class="r bold">2 700,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Revestimento estrutural parede exterior em OSB 12mm incluindo fixacoes</td>
+            <td class="c">m2</td>
+            <td class="r">180</td>
+            <td class="r">14,00 &euro;</td>
+            <td class="r">7,00 &euro;</td>
+            <td class="r">10%</td>
+            <td class="r bold">4 032,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Revestimentos</td>
+        <td class="r bold">11 626,10 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>8. ACABAMENTOS</strong></td>
+        <td class="r bold">19 102,00 &euro;</td>
+    </tr>
+        <tr>
+            <td>Azulejo medio ceramico</td>
+            <td class="c">m&sup2;</td>
+            <td class="r">40</td>
+            <td class="r">16,00 &euro;</td>
+            <td class="r">14,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">1 232,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Betonilha regularizacao</td>
+            <td class="c">m&sup2;</td>
+            <td class="r">150</td>
+            <td class="r">14,00 &euro;</td>
+            <td class="r">10,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">3 705,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Moveis cozinha gama media</td>
+            <td class="c">ml</td>
+            <td class="r">5</td>
+            <td class="r">400,00 &euro;</td>
+            <td class="r">80,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">2 500,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Pavimento madeira flutuante</td>
+            <td class="c">m&sup2;</td>
+            <td class="r">100</td>
+            <td class="r">22,00 &euro;</td>
+            <td class="r">8,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">3 110,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Pintura interior tinta plastica 2 demaos (paredes e tectos)</td>
+            <td class="c">m2</td>
+            <td class="r">400</td>
+            <td class="r">4,00 &euro;</td>
+            <td class="r">6,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">4 080,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Outros acabamentos (espelhos WC, moveis WC, rodape, toalheiros, pavimento ceramico, etc.)</td>
+            <td class="c">vg</td>
+            <td class="r">1</td>
+            <td class="r">-</td>
+            <td class="r">-</td>
+            <td class="r">5%</td>
+            <td class="r bold">4 475,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Acabamentos</td>
+        <td class="r bold">19 102,00 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>9. CAIXILHARIAS E PORTAS</strong></td>
+        <td class="r bold">7 325,20 &euro;</td>
+    </tr>
+        <tr>
+            <td>Porta entrada seguranca</td>
+            <td class="c">un</td>
+            <td class="r">1</td>
+            <td class="r">800,00 &euro;</td>
+            <td class="r">180,00 &euro;</td>
+            <td class="r">3%</td>
+            <td class="r bold">1 004,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Porta interior media</td>
+            <td class="c">un</td>
+            <td class="r">7</td>
+            <td class="r">120,00 &euro;</td>
+            <td class="r">65,00 &euro;</td>
+            <td class="r">3%</td>
+            <td class="r bold">1 320,20 &euro;</td>
+        </tr>
+        <tr>
+            <td>Janela PVC Cortizo - standard</td>
+            <td class="c">m2</td>
+            <td class="r">15</td>
+            <td class="r">280,00 &euro;</td>
+            <td class="r">45,00 &euro;</td>
+            <td class="r">3%</td>
+            <td class="r bold">5 001,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Caixilharias e Portas</td>
+        <td class="r bold">7 325,20 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>10. HIDRAULICA E WC</strong></td>
+        <td class="r bold">4 106,50 &euro;</td>
+    </tr>
+        <tr>
+            <td>Base duche, sanitas, lavatorios, torneiras e acessorios completos</td>
+            <td class="c">vg</td>
+            <td class="r">1</td>
+            <td class="r">-</td>
+            <td class="r">-</td>
+            <td class="r">5%</td>
+            <td class="r bold">3 396,50 &euro;</td>
+        </tr>
+        <tr>
+            <td>Resguardo duche vidro temperado 8mm + perfil cromado</td>
+            <td class="c">un</td>
+            <td class="r">2</td>
+            <td class="r">250,00 &euro;</td>
+            <td class="r">100,00 &euro;</td>
+            <td class="r">2%</td>
+            <td class="r bold">710,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Hidraulica e WC</td>
+        <td class="r bold">4 106,50 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>11. COZINHA</strong></td>
+        <td class="r bold">426,60 &euro;</td>
+    </tr>
+        <tr>
+            <td>Lava-loica inox 1.5 cubas com escorredor e valvula</td>
+            <td class="c">un</td>
+            <td class="r">1</td>
+            <td class="r">180,00 &euro;</td>
+            <td class="r">55,00 &euro;</td>
+            <td class="r">2%</td>
+            <td class="r bold">238,60 &euro;</td>
+        </tr>
+        <tr>
+            <td>Torneira monocomando cozinha bica alta e chuveiro extraivel</td>
+            <td class="c">un</td>
+            <td class="r">1</td>
+            <td class="r">150,00 &euro;</td>
+            <td class="r">35,00 &euro;</td>
+            <td class="r">2%</td>
+            <td class="r bold">188,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Cozinha</td>
+        <td class="r bold">426,60 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>12. INSTALACOES TECNICAS</strong></td>
+        <td class="r bold">12 206,50 &euro;</td>
+    </tr>
+        <tr>
+            <td>Instalacao electrica completa + ITED (quadro, cablagem, pontos luz/tomada, videoporteiro, certificacao)</td>
+            <td class="c">m2</td>
+            <td class="r">150</td>
+            <td class="r">35,00 &euro;</td>
+            <td class="r">22,00 &euro;</td>
+            <td class="r">0%</td>
+            <td class="r bold">8 550,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Multi-split 2 unidades interiores + exterior</td>
+            <td class="c">un</td>
+            <td class="r">1</td>
+            <td class="r">2 200,00 &euro;</td>
+            <td class="r">650,00 &euro;</td>
+            <td class="r">3%</td>
+            <td class="r bold">2 916,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>VMC simples fluxo higroregulavel</td>
+            <td class="c">un</td>
+            <td class="r">1</td>
+            <td class="r">350,00 &euro;</td>
+            <td class="r">380,00 &euro;</td>
+            <td class="r">3%</td>
+            <td class="r bold">740,50 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Instalacoes Tecnicas</td>
+        <td class="r bold">12 206,50 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>13. ESTALEIRO E LIGACOES</strong></td>
+        <td class="r bold">7 625,00 &euro;</td>
+    </tr>
+        <tr>
+            <td>Estaleiro completo</td>
+            <td class="c">vg</td>
+            <td class="r">1</td>
+            <td class="r">2 800,00 &euro;</td>
+            <td class="r">400,00 &euro;</td>
+            <td class="r">0%</td>
+            <td class="r bold">3 200,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Ligacoes provisorias (agua+luz+esgoto)</td>
+            <td class="c">vg</td>
+            <td class="r">1</td>
+            <td class="r">800,00 &euro;</td>
+            <td class="r">250,00 &euro;</td>
+            <td class="r">0%</td>
+            <td class="r bold">1 050,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Ramal agua + Ramal electrico</td>
+            <td class="c">vg</td>
+            <td class="r">1</td>
+            <td class="r">1 600,00 &euro;</td>
+            <td class="r">800,00 &euro;</td>
+            <td class="r">0%</td>
+            <td class="r bold">2 400,00 &euro;</td>
+        </tr>
+        <tr>
+            <td>Limpeza obra</td>
+            <td class="c">m&sup2;</td>
+            <td class="r">150</td>
+            <td class="r">3,00 &euro;</td>
+            <td class="r">3,50 &euro;</td>
+            <td class="r">0%</td>
+            <td class="r bold">975,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Estaleiro e Ligacoes</td>
+        <td class="r bold">7 625,00 &euro;</td>
+    </tr>
+
+    <tr class="cat-header">
+        <td colspan="6"><strong>14. MUROS E EXTERIOR</strong></td>
+        <td class="r bold">3 553,20 &euro;</td>
+    </tr>
+        <tr>
+            <td>Reboco projectado muros de vedacao (argamassa + aplicacao)</td>
+            <td class="c">m2</td>
+            <td class="r">80</td>
+            <td class="r">6,00 &euro;</td>
+            <td class="r">10,00 &euro;</td>
+            <td class="r">8%</td>
+            <td class="r bold">1 318,40 &euro;</td>
+        </tr>
+        <tr>
+            <td>Reboco projectado exterior hidrofugado para muros</td>
+            <td class="c">m2</td>
+            <td class="r">80</td>
+            <td class="r">7,00 &euro;</td>
+            <td class="r">12,00 &euro;</td>
+            <td class="r">8%</td>
+            <td class="r bold">1 564,80 &euro;</td>
+        </tr>
+        <tr>
+            <td>Relva natural</td>
+            <td class="c">m&sup2;</td>
+            <td class="r">50</td>
+            <td class="r">8,00 &euro;</td>
+            <td class="r">5,00 &euro;</td>
+            <td class="r">5%</td>
+            <td class="r bold">670,00 &euro;</td>
+        </tr>
+    <tr class="cat-subtotal">
+        <td colspan="6" style="text-align:right">Subtotal Muros e Exterior</td>
+        <td class="r bold">3 553,20 &euro;</td>
+    </tr>
+
+    </tbody>
+  </table>
+
+  <!-- RESUMO -->
+  <div class="resumo-wrap">
+    <div class="resumo">
+      <div class="resumo-item">
+        <span>Total Material (c/ desperdicio)</span>
+        <span>92 576,20 &euro;</span>
+      </div>
+      <div class="resumo-item">
+        <span>Total Mao de Obra</span>
+        <span>60 075,00 &euro;</span>
+      </div>
+      <div class="resumo-item">
+        <span>Custo Directo</span>
+        <span>152 651,20 &euro;</span>
+      </div>
+      <div class="resumo-item">
+        <span>Margem Empresa (35%)</span>
+        <span>53 427,92 &euro;</span>
+      </div>
+      <div class="resumo-item">
+        <span>Total s/ IVA</span>
+        <span>206 079,12 &euro;</span>
+      </div>
+      <div class="resumo-item">
+        <span>IVA (23%)</span>
+        <span>47 398,20 &euro;</span>
+      </div>
+      <div class="resumo-total">
+        <span>TOTAL c/ IVA</span>
+        <span class="val">253 477,32 &euro;</span>
+      </div>
+      <div class="resumo-m2">
+        <span>Preco por m&sup2;</span>
+        <span>1 689,85 &euro;/m&sup2;</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTAS -->
+<div class="section">
+  <div class="notas">
+    <p><strong>Validade:</strong> Este orcamento tem validade de 30 dias a partir da data de emissao.</p>
+    <p><strong>Notas:</strong> Valores sujeitos a confirmacao apos visita tecnica ao local da obra.</p>
+    <p><strong>Garantia:</strong> 5 anos de garantia estrutural. Certificacao de qualidade LSF incluida.</p>
+    <p><strong>Pagamento:</strong> Condicoes de pagamento a definir em contrato. Pagamentos faseados conforme autos de medicao.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="section">
+  <div class="footer">
+    <div class="footer-brand"><strong>OBRASNET UNIP LDA</strong> | NIF: 515866989 | Alvara IMPIC 94665<br/>www.casaslsf.com | orcamento@casaslsf.com</div>
+    <div class="footer-right">Documento gerado automaticamente<br/>&copy; 2026 ObrasNet</div>
+  </div>
+</div>
+
+</body>
+</html>

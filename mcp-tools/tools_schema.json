@@ -1,0 +1,121 @@
+{
+  "tools": [
+    {
+      "name": "consultar_terrenos_hunter",
+      "description": "Busca terrenos disponíveis no banco de dados capturados pelo scraper Idealista. Use quando o cliente perguntar sobre terrenos disponíveis.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "regiao": {
+            "type": "string",
+            "description": "Região/distrito para buscar (ex: 'Braga', 'Porto', 'Lisboa')"
+          },
+          "max_preco": {
+            "type": "number",
+            "description": "Preço máximo do terreno em euros"
+          },
+          "area_minima": {
+            "type": "number",
+            "description": "Área mínima em m² (opcional)"
+          }
+        },
+        "required": ["regiao"]
+      }
+    },
+    {
+      "name": "calcular_orcamento_lsf",
+      "description": "Gera MAPA DE QUANTIDADES DETALHADO por serviços separados, não por m² geral. Calcula cada item: fundações, estrutura, elétrica, canalização, acabamentos, etc. Use quando o cliente pedir orçamento ou estimativa.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "area_bruta": {
+            "type": "number",
+            "description": "Área bruta total em m²"
+          },
+          "area_util": {
+            "type": "number",
+            "description": "Área útil interior em m² (geralmente 85% da bruta)"
+          },
+          "pisos": {
+            "type": "integer",
+            "description": "Número de pisos (1 ou 2)"
+          },
+          "quartos": {
+            "type": "integer",
+            "description": "Número de quartos"
+          },
+          "wcs": {
+            "type": "integer",
+            "description": "Número de casas de banho"
+          },
+          "formato": {
+            "type": "string",
+            "enum": ["rectangular", "L-shaped", "U-shaped", "irregular"],
+            "description": "Formato/layout da casa"
+          },
+          "acabamento": {
+            "type": "string",
+            "enum": ["basico", "medio", "premium"],
+            "description": "Nível de acabamento"
+          },
+          "extras": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Extras: piscina, garagem, paineis_solares, piso_radiante, ac"
+          }
+        },
+        "required": ["area_bruta", "quartos", "wcs"]
+      }
+    },
+    {
+      "name": "gerar_planta_2d_sketch",
+      "description": "Gera um esboço visual arquitetónico baseado na descrição do cliente para usar como hook de vendas. Use quando tiver dados visuais suficientes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tipologia": {
+            "type": "string",
+            "description": "Tipologia da casa (T1, T2, T3, T4+)"
+          },
+          "formato": {
+            "type": "string",
+            "enum": ["rectangular", "L-shaped", "U-shaped", "irregular"],
+            "description": "Formato/layout da casa"
+          },
+          "area_m2": {
+            "type": "number",
+            "description": "Área em metros quadrados"
+          },
+          "pisos": {
+            "type": "integer",
+            "description": "Número de pisos"
+          },
+          "extras": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Extras como piscina, garagem, varanda"
+          }
+        },
+        "required": ["tipologia", "area_m2"]
+      }
+    },
+    {
+      "name": "verificar_status_pagamento",
+      "description": "Verifica se o lead pagou a taxa de viabilidade técnica. Use antes de avançar para projeto detalhado.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "description": "ID do lead no sistema"
+          },
+          "whatsapp": {
+            "type": "string",
+            "description": "Número WhatsApp do lead (alternativa ao ID)"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

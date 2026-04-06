@@ -1,0 +1,114 @@
+{
+  "name": "Tenant Router (SaaS)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tenant-router",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "name": "Webhook Tenant Router",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "webhookId": "tenant-router-saas"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// TENANT ROUTER — Identifica tenant e verifica créditos\n// Recebe mensagens WhatsApp de TODAS as instâncias Evolution API\n// Query param: ?tenant_id=X (configurado no webhook da instância)\n// ============================================================\n\nconst tenantId = Number($input.item.json.query?.tenant_id) || null;\nconst instanceName = String($input.item.json.body?.instance || '');\n\n// Se não tem tenant_id no query, tentar buscar pela instance name\nlet resolvedTenantId = tenantId;\n\nif (!resolvedTenantId && instanceName) {\n  // Buscar tenant pela instance name (ex: 'tenant_7' -> id=7)\n  const match = instanceName.match(/tenant_(\\d+)/);\n  if (match) {\n    resolvedTenantId = Number(match[1]);\n  }\n}\n\n// Fallback: OBRASNET (tenant_id = 1)\nif (!resolvedTenantId) {\n  resolvedTenantId = 1;\n}\n\n// Passar TODOS os dados originais + tenant_id injectado\nconst output = {\n  ...($input.item.json.body || $input.item.json),\n  tenant_id: resolvedTenantId,\n  _router_timestamp: new Date().toISOString(),\n  _router_source: instanceName || 'direct'\n};\n\nreturn [{ json: output }];"
+      },
+      "name": "Identificar Tenant",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT t.id, t.nome_empresa, t.activo, t.persona_nome, t.persona_tom, t.saudacao, t.cor_primaria, t.logo_url, cb.saldo_actual FROM tenants t LEFT JOIN credit_balances cb ON cb.tenant_id = t.id WHERE t.id = $1",
+        "options": {
+          "queryReplacement": "={{ [$json.tenant_id] }}"
+        }
+      },
+      "name": "Buscar Tenant + Saldo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [640, 300],
+      "credentials": {
+        "postgres": {
+          "id": "1",
+          "name": "PostgreSQL LSF"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.activo }}",
+              "operation": "true"
+            }
+          ],
+          "number": [
+            {
+              "value1": "={{ $json.saldo_actual }}",
+              "operation": "largerEqual",
+              "value2": 1
+            }
+          ]
+        }
+      },
+      "name": "Tenant Activo + Créditos?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [860, 300]
+    },
+    {
+      "parameters": {
+        "workflowId": "GcLmgtWBpqtApjR7",
+        "options": {}
+      },
+      "name": "Executar Qualificador",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [1100, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tenant inactivo ou sem créditos — bloquear\nconst tenantId = $('Identificar Tenant').first().json.tenant_id;\nconst saldo = $('Buscar Tenant + Saldo').first().json.saldo_actual || 0;\nconst activo = $('Buscar Tenant + Saldo').first().json.activo;\n\nlet reason = 'unknown';\nif (!activo) reason = 'tenant_inactive';\nelse if (saldo < 1) reason = 'no_credits';\n\nreturn [{\n  json: {\n    blocked: true,\n    reason: reason,\n    tenant_id: tenantId,\n    saldo: saldo,\n    message: reason === 'no_credits'\n      ? 'Obrigado pelo contacto! De momento o nosso sistema está a ser actualizado. Por favor tente novamente mais tarde.'\n      : 'Serviço indisponível. Contacte o suporte.'\n  }\n}];"
+      },
+      "name": "Bloquear + Notificar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1100, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Tenant Router": {
+      "main": [
+        [{ "node": "Identificar Tenant", "type": "main", "index": 0 }]
+      ]
+    },
+    "Identificar Tenant": {
+      "main": [
+        [{ "node": "Buscar Tenant + Saldo", "type": "main", "index": 0 }]
+      ]
+    },
+    "Buscar Tenant + Saldo": {
+      "main": [
+        [{ "node": "Tenant Activo + Créditos?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Tenant Activo + Créditos?": {
+      "main": [
+        [{ "node": "Executar Qualificador", "type": "main", "index": 0 }],
+        [{ "node": "Bloquear + Notificar", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

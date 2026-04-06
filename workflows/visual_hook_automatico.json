@@ -1,0 +1,143 @@
+{
+  "name": "LSF Intelligence - Visual Hook Automático",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 1 }]
+        }
+      },
+      "name": "Trigger Cron 1h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [250, 300],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT l.id AS lead_id, l.nome, l.whatsapp, l.dados_extraidos->>'tipologia' AS tipologia, l.dados_extraidos->>'formato' AS formato, l.dados_extraidos->>'area_m2' AS area_m2, l.dados_extraidos->'extras' AS extras FROM leads l WHERE l.status = 'aguardando_pagamento_viabilidade' AND l.ultimo_contato < NOW() - INTERVAL '24 hours' AND (l.visual_hook_sent IS NULL OR l.visual_hook_sent = FALSE) AND l.dados_extraidos->>'tipologia' IS NOT NULL ORDER BY l.pontos DESC LIMIT 5",
+        "options": {}
+      },
+      "name": "Buscar Leads Resgate",
+      "type": "n8n-nodes-base.postgres",
+      "position": [450, 300],
+      "typeVersion": 2,
+      "credentials": {
+        "postgres": {
+          "id": "1",
+          "name": "PostgreSQL LSF"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const leads = $input.all();\nconst results = [];\n\nfor (const item of leads) {\n  const lead = item.json;\n  \n  const tipologia = lead.tipologia || 'T3';\n  const formato = lead.formato || 'rectangular';\n  const area = lead.area_m2 || 150;\n  const extras = lead.extras || [];\n  \n  let extras_text = '';\n  if (Array.isArray(extras) && extras.length > 0) {\n    extras_text = `Features: ${extras.join(', ')}.`;\n  }\n  \n  const prompt = `Architectural floor plan sketch, top-down view, blueprint style, blue ink on white paper.\n\nProject: ${tipologia} house, ${area}sqm.\nLayout: ${formato} shape.\n${extras_text}\n\nProfessional architect drawing, clean lines, scale 1:100.`;\n  \n  results.push({\n    json: {\n      ...lead,\n      image_prompt: prompt\n    }\n  });\n}\n\nreturn results;"
+      },
+      "name": "Gerar Prompt Imagem",
+      "type": "n8n-nodes-base.code",
+      "position": [650, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/images/generations",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "model", "value": "dall-e-3" },
+            { "name": "prompt", "value": "={{ $json.image_prompt }}" },
+            { "name": "n", "value": "1" },
+            { "name": "size", "value": "1024x1024" },
+            { "name": "quality", "value": "hd" }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Gerar Imagem DALL-E",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [850, 300],
+      "typeVersion": 4,
+      "credentials": {
+        "openAiApi": {
+          "id": "2",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst imageUrl = item.json.data?.[0]?.url || '';\n\nconst nome = item.json.nome || 'Cliente';\nconst tipologia = item.json.tipologia || 'T3';\nconst formato = item.json.formato || '';\n\nconst mensagem = `Olá ${nome}! 👋\n\nEstava a rever o nosso papo sobre o ${tipologia}${formato ? ' em ' + formato : ''}...\nPedi para nossa IA gerar um esboço rápido de como ficaria a implantação.\n\nOlha como os espaços encaixam bem! 🏠\n\nPara avançarmos para o projeto técnico com planta completa:\n👉 https://lsfbuilderpro.com/viabilidade`;\n\nreturn {\n  json: {\n    lead_id: item.json.lead_id,\n    whatsapp: item.json.whatsapp,\n    image_url: imageUrl,\n    mensagem: mensagem\n  }\n};"
+      },
+      "name": "Preparar Mensagem",
+      "type": "n8n-nodes-base.code",
+      "position": [1050, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EVOLUTION_API_URL }}/message/sendMedia/{{ $env.EVOLUTION_INSTANCE }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"number\": \"{{ $json.whatsapp }}\",\n  \"mediatype\": \"image\",\n  \"media\": \"{{ $json.image_url }}\",\n  \"caption\": \"{{ $json.mensagem }}\"\n}",
+        "options": {}
+      },
+      "name": "Enviar WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1250, 300],
+      "typeVersion": 4
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE leads SET visual_hook_sent = TRUE, visual_hook_sent_at = NOW(), ultimo_contato = NOW() WHERE id = {{ $json.lead_id }}",
+        "options": {}
+      },
+      "name": "Marcar Enviado",
+      "type": "n8n-nodes-base.postgres",
+      "position": [1450, 300],
+      "typeVersion": 2,
+      "credentials": {
+        "postgres": {
+          "id": "1",
+          "name": "PostgreSQL LSF"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Trigger Cron 1h": {
+      "main": [[{ "node": "Buscar Leads Resgate", "type": "main", "index": 0 }]]
+    },
+    "Buscar Leads Resgate": {
+      "main": [[{ "node": "Gerar Prompt Imagem", "type": "main", "index": 0 }]]
+    },
+    "Gerar Prompt Imagem": {
+      "main": [[{ "node": "Gerar Imagem DALL-E", "type": "main", "index": 0 }]]
+    },
+    "Gerar Imagem DALL-E": {
+      "main": [[{ "node": "Preparar Mensagem", "type": "main", "index": 0 }]]
+    },
+    "Preparar Mensagem": {
+      "main": [[{ "node": "Enviar WhatsApp", "type": "main", "index": 0 }]]
+    },
+    "Enviar WhatsApp": {
+      "main": [[{ "node": "Marcar Enviado", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

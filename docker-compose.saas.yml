@@ -1,0 +1,47 @@
+version: '3.8'
+
+# ============================================================
+# LSF Builder Pro SaaS — Docker Compose
+# ============================================================
+# Deploy via EasyPanel no VPS 76.13.15.128
+# EasyPanel trata de: reverse proxy, SSL (Let's Encrypt), dominios
+# PostgreSQL JA EXISTE no VPS (container n8n-evo_postgres)
+# ============================================================
+
+services:
+  # FastAPI Backend — api.lsfbuilderpro.com
+  # EasyPanel: Adicionar dominio api.lsfbuilderpro.com -> porta 8000
+  api:
+    build: ./backend
+    container_name: lsf-saas-api
+    restart: always
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      # Liga ao PostgreSQL que ja existe no VPS
+      # (container n8n-evo_postgres na mesma rede Docker)
+      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@n8n-evo_postgres:5432/lsf_db
+    networks:
+      - easypanel
+
+  # Next.js Portal — app.lsfbuilderpro.com
+  # EasyPanel: Adicionar dominio app.lsfbuilderpro.com -> porta 3000
+  portal:
+    build: ./portal
+    container_name: lsf-saas-portal
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=https://api.lsfbuilderpro.com
+      - NEXT_PUBLIC_APP_URL=https://app.lsfbuilderpro.com
+    networks:
+      - easypanel
+
+networks:
+  easypanel:
+    # Ligar a rede do EasyPanel para aceder ao PostgreSQL existente
+    external: true
+    name: easypanel

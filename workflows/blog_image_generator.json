@@ -1,0 +1,117 @@
+{
+  "name": "LSF Intelligence - Blog Image Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "minutes", "minutesInterval": 30 }]
+        }
+      },
+      "name": "Trigger Cron 30min",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [250, 300],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, slug, titulo, categoria, read_time_minutes FROM artigos WHERE status = 'publicado' AND (imagem_destaque_url IS NULL OR imagem_destaque_url NOT LIKE '%media.casaslsf.com%') ORDER BY created_at DESC LIMIT 10",
+        "options": {}
+      },
+      "name": "Buscar Artigos sem Imagem R2",
+      "type": "n8n-nodes-base.postgres",
+      "position": [450, 300],
+      "typeVersion": 2,
+      "credentials": {
+        "postgres": {
+          "id": "1",
+          "name": "PostgreSQL LSF"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nif (items.length === 0 || !items[0].json.slug) {\n  return [{ json: { skip: true, message: 'No articles need image generation' } }];\n}\n\nreturn items.map(item => ({\n  json: {\n    skip: false,\n    slug: item.json.slug,\n    titulo: item.json.titulo,\n    categoria: item.json.categoria,\n    id: item.json.id\n  }\n}));"
+      },
+      "name": "Filtrar Artigos",
+      "type": "n8n-nodes-base.code",
+      "position": [650, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.skip }}",
+              "value2": false
+            }
+          ]
+        }
+      },
+      "name": "Tem Artigos?",
+      "type": "n8n-nodes-base.if",
+      "position": [850, 300],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3456/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"slug\": \"{{ $json.slug }}\" }",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Gerar Imagem Blog",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1050, 250],
+      "typeVersion": 4
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst slug = item.json.slug || 'unknown';\nconst url = item.json.url || '';\nconst altText = item.json.altText || '';\nconst size = item.json.size || 0;\nconst sizeKB = (size / 1024).toFixed(1);\n\nconsole.log(`Generated image for ${slug}: ${url} (${sizeKB}KB)`);\n\nreturn {\n  json: {\n    slug,\n    url,\n    altText,\n    sizeKB,\n    status: 'success'\n  }\n};"
+      },
+      "name": "Log Resultado",
+      "type": "n8n-nodes-base.code",
+      "position": [1250, 250],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "return { json: { message: 'No articles need image generation. All up to date.' } };"
+      },
+      "name": "Nada a Fazer",
+      "type": "n8n-nodes-base.code",
+      "position": [1050, 400],
+      "typeVersion": 2
+    }
+  ],
+  "connections": {
+    "Trigger Cron 30min": {
+      "main": [[{ "node": "Buscar Artigos sem Imagem R2", "type": "main", "index": 0 }]]
+    },
+    "Buscar Artigos sem Imagem R2": {
+      "main": [[{ "node": "Filtrar Artigos", "type": "main", "index": 0 }]]
+    },
+    "Filtrar Artigos": {
+      "main": [[{ "node": "Tem Artigos?", "type": "main", "index": 0 }]]
+    },
+    "Tem Artigos?": {
+      "main": [
+        [{ "node": "Gerar Imagem Blog", "type": "main", "index": 0 }],
+        [{ "node": "Nada a Fazer", "type": "main", "index": 0 }]
+      ]
+    },
+    "Gerar Imagem Blog": {
+      "main": [[{ "node": "Log Resultado", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionOrder": "v1"
+  }
+}

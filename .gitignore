@@ -1,0 +1,117 @@
+# ============================================
+# LSF Intelligence AI - .gitignore
+# ============================================
+
+# --- Dependencies ---
+node_modules/
+*.pyc
+__pycache__/
+
+# --- Environment & Secrets ---
+.env
+**/.env
+mcp-tools/.env
+*.enc
+.mcp.json
+.claude/settings.local.json
+
+# --- IDE ---
+.vscode/
+*.swp
+*.swo
+
+# --- OS Artifacts ---
+nul
+Thumbs.db
+.DS_Store
+
+# --- Archive (temp files, old workflows, backups) ---
+_archive/
+
+# --- Temp files (any prefix pattern) ---
+tmp_*
+_tmp_*
+temp_*
+_temp_*
+TEMP_*
+_backup_*
+_wf_*
+_deploy_*
+_instagram_*
+_preparar_*
+
+# --- Execution dumps & debug files ---
+exec_*.json
+execs_*.json
+*_execs.json
+evo_test_response.json
+executions_errors.json
+exec_page*.json
+recent_execs.json
+
+# --- Backup dir ---
+backups/
+
+# --- Large binary/data files ---
+*.zip
+
+# --- Office docs (moved to docs/clientes/) ---
+*.xlsx
+*.docx
+PROMPT_MELHORIAS_CLAUDE_CODE.md
+CLAUDE_PROJECT_PROMPT.md
+
+# --- Workflow JSON dumps (use n8n API, not git) ---
+casas_lsf_project.json
+workflow_*.json
+agent_config.json
+agent_prompt_current.txt
+wf_*.json
+n8n_project.json
+scripts/live_*.json
+scripts/fix_orcamentista*.json
+scripts/fix_guardar_planta.json
+scripts/qualificador_dump.json
+scripts/gerar_3d_workflow_dump.json
+scripts/**/node_modules/
+
+# --- Temp code/text dumps ---
+calcular_orcamento_code.*
+html_template_orcamento.txt
+fabiola_planta_base64.txt
+matched_urls.json
+
+# --- Planning (GSD internal) ---
+.planning/
+
+# --- Generated content & large dirs ---
+public/
+firecrawll/
+scripts/generate-blog-images/
+test_results/
+
+# --- Video project (653 MB, separate repo) ---
+obrasnet-video/
+
+# --- NotebookLM (external project) ---
+NOTBOOKLLM/
+
+# --- Memory (personal, not for git) ---
+memory/
+
+# --- Bugs dir (local debug sessions) ---
+bugs/
+
+# --- Deploy scripts temp artifacts ---
+scripts/deploy/_s77_*.json
+scripts/deploy/_s77_*.txt
+
+# --- Portal (Next.js) ---
+portal/node_modules/
+portal/.next/
+portal/out/
+
+# --- Backend (FastAPI) ---
+backend/__pycache__/
+backend/.env
+backend/venv/

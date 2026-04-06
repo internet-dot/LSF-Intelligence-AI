@@ -1,0 +1,289 @@
+
+==================================================================================================================================
+  Acabamentos
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  azulejo                        | base     |    35.00E |    13.00E |    48.00E | m²   | AZULEJO BASICO
+  azulejo                        | media    |    55.00E |    13.00E |    68.00E | m²   | AZULEJO MEDIO
+  azulejo                        | premium  |    85.00E |    13.00E |    98.00E | m²   | AZULEJO PREMIUM
+  bancada                        | base     |   280.00E |    60.00E |   340.00E | ml   | BANCADA GRANITO ML
+  bancada                        | media    |   450.00E |    60.00E |   510.00E | ml   | Cozinha modular completa (módulos+bancada+eletro)
+  bancada                        | premium  |   450.00E |    60.00E |   510.00E | ml   | BANCADA SILESTONE ML
+  betonilha                      | univ     |    18.00E |    12.00E |    30.00E | m²   | BETONILHA
+  deck                           | univ     |    90.00E |    22.00E |   112.00E | m²   | PAVIMENTO DECK
+  espelho_wc                     | univ     |   150.00E |    30.00E |   180.00E | un   | ESPELHO WC
+  gesso_cartonado                | base     |     2.50E |    10.00E |    12.50E | m2   | Pasta de juntas + lixamento gesso cartonado
+  moveis_cozinha                 | base     |   250.00E |    80.00E |   330.00E | ml   | MOVEIS COZINHA BASICO
+  moveis_cozinha                 | media    |   400.00E |    80.00E |   480.00E | ml   | MOVEIS COZINHA MEDIO
+  moveis_cozinha                 | premium  |   650.00E |    80.00E |   730.00E | ml   | MOVEIS COZINHA PREMIUM
+  movel_wc                       | univ     |   450.00E |   110.00E |   560.00E | un   | MOVEL WC
+  pavimento_ceramico             | base     |    35.00E |    13.00E |    48.00E | m²   | PAVIMENTO CERAMICO BASICO
+  pavimento_ceramico             | media    |    50.00E |    13.00E |    63.00E | m²   | PAVIMENTO CERAMICO MEDIO
+  pavimento_ceramico             | premium  |    80.00E |    13.00E |    93.00E | m²   | PAVIMENTO CERAMICO PREMIUM
+  pavimento_exterior             | media    |    45.00E |    13.00E |    58.00E | m²   | PAVIMENTO EXTERIOR CERAMICO
+  pavimento_madeira_flutuante    | base     |    14.00E |    11.00E |    25.00E | m2   | Pavimento flutuante laminado AC4 8mm
+  pavimento_madeira_flutuante    | media    |    45.00E |    11.00E |    56.00E | m²   | PAVIMENTO MADEIRA FLUTUANTE
+  pavimento_madeira_flutuante    | premium  |    95.00E |    11.00E |   106.00E | m²   | PAVIMENTO MADEIRA MACICA
+  pavimento_vinilico             | univ     |    22.00E |     8.00E |    30.00E | m2   | Pavimento vinílico SPC clique 5mm
+  pavimento_vinilico             | univ     |    32.50E |     8.00E |    40.50E | m2   | Pavimento Vinílico SPC Premium Carvalho Rústico
+  pavimento_vinilico             | univ     |    35.00E |     8.00E |    43.00E | m²   | PAVIMENTO VINILICO
+  pintura_exterior               | base     |     4.50E |     7.00E |    11.50E | m2   | Pintura exterior (primário + 2 demãos acrílica)
+  pintura_interior               | base     |     3.50E |     5.50E |     9.00E | m2   | Pintura interior (primário + 2 demãos tinta plásti
+  toalheiro                      | univ     |    85.00E |    20.00E |   105.00E | un   | TOALHEIRO
+
+==================================================================================================================================
+  Arranjos Exteriores
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  portao_garagem                 | premium  |  2200.00E |   150.00E |  2350.00E | un   | Fornecimento e montagem de portao de correr motori
+
+==================================================================================================================================
+  AVAC
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  ar_condicionado_multi          | univ     |  2200.00E |   650.00E |  2850.00E | un   | Multi-split 2 unidades interiores + exterior
+  ar_condicionado_multi          | univ     |  2800.00E |   650.00E |  3450.00E | un   | AR CONDICIONADO MULTI
+  ar_condicionado_split          | univ     |  1100.00E |   450.00E |  1550.00E | un   | AR CONDICIONADO SPLIT
+  ar_condicionado_split          | univ     |  4500.00E |   450.00E |  4950.00E | vg   | Fornecimento e instalacao de sistema AVAC completo
+  bomba_calor                    | univ     |  5500.00E |   350.00E |  5850.00E | un   | BOMBA CALOR
+  painel_solar_termico           | univ     |  2200.00E |   500.00E |  2700.00E | un   | PAINEL SOLAR TERMICO
+  piso_radiante                  | univ     |    45.00E |    18.00E |    63.00E | m²   | PISO RADIANTE
+  vmc                            | univ     |   450.00E |   400.00E |   850.00E | un   | VMC simples fluxo higroregulável
+  vmc                            | univ     |  1800.00E |   400.00E |  2200.00E | un   | VMC
+  vmc                            | univ     |  2500.00E |   400.00E |  2900.00E | un   | VMC duplo fluxo com recuperador de calor
+
+==================================================================================================================================
+  Caixilharias
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  janela                         | base     |   350.00E |     0.00E |   350.00E | m2   | Janela PVC Cortizo - standard (base para todas as 
+
+==================================================================================================================================
+  Caixilharias e Portas
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  porta_correr                   | base     |   550.00E |   300.00E |   850.00E | un   | PORTA CORRER
+  porta_correr                   | premium  |  1800.00E |   300.00E |  2100.00E | un   | Porta de correr alumínio HST (2.4x2.2m)
+  porta_entrada                  | base     |   650.00E |   350.00E |  1000.00E | un   | Porta exterior segurança blindada
+  porta_entrada                  | media    |  1200.00E |   350.00E |  1550.00E | un   | PORTA ENTRADA
+  porta_interior                 | base     |    95.00E |   150.00E |   245.00E | un   | Porta interior favo 80x200cm + aro
+  porta_interior                 | media    |   180.00E |   150.00E |   330.00E | un   | Porta interior maciça 80x200cm + aro
+  porta_interior                 | media    |   180.00E |   150.00E |   330.00E | un   | PORTA INTERIOR BASICA
+  porta_interior                 | media    |   280.00E |   150.00E |   430.00E | un   | PORTA INTERIOR MEDIA
+  porta_interior                 | premium  |   450.00E |   150.00E |   600.00E | un   | PORTA INTERIOR PREMIUM
+  portao_garagem                 | base     |  2200.00E |   400.00E |  2600.00E | un   | PORTAO GARAGEM
+  portao_garagem                 | premium  |  2800.00E |   350.00E |  3150.00E | un   | PORTAO ENTRADA
+
+==================================================================================================================================
+  Casas de Banho
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  base_duche                     | premium  |   550.00E |   220.00E |   770.00E | un   | Base duche resina/slate extra-plana 120x80
+  lavatorio                      | premium  |   380.00E |    60.00E |   440.00E | un   | Lavatório de pousar design premium
+  sanita                         | premium  |   500.00E |    65.00E |   565.00E | un   | Sanita suspensa rimless design premium
+  torneira_duche                 | univ     |   280.00E |    45.00E |   325.00E | un   | Fornecimento e montagem de coluna de duche termost
+
+==================================================================================================================================
+  Cobertura
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  caleiras                       | univ     |    18.00E |    12.00E |    30.00E | ml   | Caleira aluminio lacado 125mm
+  caleiras                       | univ     |    18.00E |    12.00E |    30.00E | ml   | Caleira zinco 333mm desenvolvimento
+  caleiras                       | univ     |    32.00E |    12.00E |    44.00E | ml   | CALEIRAS
+  estrutura_cobertura            | univ     |    28.00E |    22.00E |    50.00E | m2   | Estrutura secundaria cobertura (varas, ripas, cont
+  impermeabilizacao_wc           | univ     |    69.00E |    10.00E |    79.00E | un   | Membrana betuminosa ASFALDAN ALU EXTRA 25P ELAST
+  painel_sandwich_50             | univ     |    28.00E |    15.00E |    43.00E | m2   | Painel sandwich 50mm (cobertura)
+  painel_sandwich_80             | univ     |    35.00E |    15.00E |    50.00E | m2   | Painel sandwich 80mm (cobertura)
+  rufos                          | univ     |    28.00E |    10.00E |    38.00E | ml   | RUFOS
+  subtelha                       | univ     |     6.50E |     5.00E |    11.50E | m2   | Subtelha ondulada ventilada
+  subtelha                       | univ     |    12.00E |     5.00E |    17.00E | m²   | SUBTELHA
+  telha_ceramica                 | univ     |    12.00E |    15.00E |    27.00E | m2   | Telha cerâmica Lusa
+  telha_ceramica                 | univ     |    35.00E |    15.00E |    50.00E | m²   | TELHA CERAMICA
+
+==================================================================================================================================
+  Estrutura LSF
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  estrutura_lsf_cobertura        | univ     |    60.00E |    40.00E |   100.00E | m2   | Estrutura LSF cobertura perfis aco galvanizado (as
+  estrutura_lsf_parede           | univ     |    55.00E |    35.00E |    90.00E | m2   | Estrutura LSF paredes exteriores perfis aco galvan
+  laje_piso                      | univ     |    70.00E |    45.00E |   115.00E | m2   | Laje piso intermedio sistema misto LSF (perfis+OSB
+
+==================================================================================================================================
+  Exterior
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  relva_natural                  | univ     |    12.00E |     6.00E |    18.00E | m²   | RELVA NATURAL
+  relva_sintetica                | univ     |    35.00E |    10.00E |    45.00E | m²   | RELVA SINTETICA
+
+==================================================================================================================================
+  Fixacoes
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  fixacoes                       | univ     |     0.05E |     0.00E |     0.05E | un   | Parafuso ponta broca Phillips 4.2x13mm
+  fixacoes_gesso                 | univ     |     0.03E |     0.00E |     0.03E | un   | Parafuso gesso cartonado 3.5x35mm
+  fixacoes_lsf                   | univ     |     0.06E |     8.00E |     8.06E | un   | Parafuso OSB 4.5x45mm
+  fixacoes_lsf                   | univ     |     0.08E |     0.00E |     0.08E | un   | Parafuso auto-perfurante hex 6.3x25mm
+
+==================================================================================================================================
+  Fundacoes
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  betao                          | base     |   110.00E |    25.00E |   135.00E | m3   | Betao pronto C25/30 com bomba
+  cimento                        | univ     |     4.21E |     0.00E |     4.21E | un   | Saco Cimento Cimpor 25KG CEM II/B-L 32,5 N
+  impermeabilizacao_fundacao     | univ     |    12.00E |     8.00E |    20.00E | m2   | Impermeabilizacao perimetro paredes exteriores e i
+  laje_fundacao                  | univ     |   100.00E |    50.00E |   150.00E | m2   | Laje ensoleiramento geral betao armado C25/30 com 
+  malha_electrosoldada           | base     |     4.28E |     6.00E |    10.28E | m2   | Malha electrosoldada 150x150x3mm-1.2x50m(60m2)
+  malha_electrosoldada           | base     |     4.28E |     6.00E |    10.28E | m2   | Malha electrosoldada 150x150x3mm-2.4x25m(60m2)
+  malha_electrosoldada           | base     |     4.50E |     6.00E |    10.50E | m2   | Malha electrossoldada AQ50
+  malha_electrosoldada           | base     |     8.61E |     6.00E |    14.61E | m2   | Malha electrosoldada 150x150x3mm-2.4x50m(120m2)
+  viga_fundacao                  | univ     |    85.00E |    55.00E |   140.00E | m3   | Viga de fundacao 20x30cm perimetro paredes exterio
+
+==================================================================================================================================
+  Hidraulica
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  base_duche                     | base     |   180.00E |   220.00E |   400.00E | un   | Base duche acrílica 80x80 + resguardo
+  base_duche                     | base     |   320.00E |   220.00E |   540.00E | un   | BASE DUCHE 80X80
+  base_duche                     | media    |   420.00E |   220.00E |   640.00E | un   | BASE DUCHE 100X80
+  bomba_calor                    | univ     |  1800.00E |   350.00E |  2150.00E | un   | Bomba de calor AQS 200L
+  esquentador                    | univ     |   350.00E |   100.00E |   450.00E | un   | Esquentador ventilado 14L
+  esquentador                    | univ     |   450.00E |   100.00E |   550.00E | un   | ESQUENTADOR
+  lavatorio                      | base     |   180.00E |    60.00E |   240.00E | un   | LAVATORIO POUSAR
+  lavatorio                      | media    |   280.00E |    60.00E |   340.00E | un   | LAVATORIO SUSPENSO
+  sanita                         | base     |   109.00E |    65.00E |   174.00E | un   | Pack sanita back to wall rimless branca Berin
+  sanita                         | media    |   220.00E |    65.00E |   285.00E | un   | SANITA CHAO
+  sanita                         | premium  |   380.00E |    65.00E |   445.00E | un   | SANITA SUSPENSA
+  termoacumulador_150l           | univ     |   450.00E |   150.00E |   600.00E | un   | Termoacumulador electrico 150L
+  termoacumulador_150l           | univ     |   550.00E |   150.00E |   700.00E | un   | TERMOACUMULADOR 150L
+  termoacumulador_80l            | univ     |   380.00E |   120.00E |   500.00E | un   | TERMOACUMULADOR 80L
+  torneira_duche                 | univ     |   180.00E |    45.00E |   225.00E | un   | TORNEIRA DUCHE
+  torneira_lavatorio             | univ     |   120.00E |    35.00E |   155.00E | un   | TORNEIRA LAVATORIO
+
+==================================================================================================================================
+  Impermeabilizacao
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  barreira_vapor                 | base     |     0.26E |     2.00E |     2.26E | m2   | Manga Plástica 200 Myc 312M2 Preta TECplastic Prot
+  barreira_vapor                 | base     |     1.15E |     2.00E |     3.15E | m2   | Barreira pára-vapor AXTON Polietileno
+  barreira_vapor                 | base     |     1.34E |     2.00E |     3.34E | m2   | Membrana Transpirante com Adesivo Transpi Pro 1,5X
+  barreira_vapor                 | base     |     1.36E |     2.00E |     3.36E | m2   | Tela Barreira Vapor Renolit ALKORPLUS 81012 25x6m 
+  barreira_vapor                 | base     |     1.80E |     2.00E |     3.80E | m2   | Barreira pára-vapor polietileno 200μm
+  barreira_vapor                 | base     |     8.08E |     2.00E |    10.08E | m2   | Membrana Barreira ao Vapor Impervap Núcleo de Alum
+  impermeabilizacao_cobertura    | univ     |     3.41E |    14.00E |    17.41E | m2   | Tela Betuminosa Asfáltica APP Impermeabilização EC
+  impermeabilizacao_cobertura    | univ     |     4.79E |    14.00E |    18.79E | m2   | Tela Betuminosa Asfáltica Impermeabilização Polyxi
+  impermeabilizacao_cobertura    | univ     |     5.48E |    14.00E |    19.48E | m2   | Tela Betuminosa Asfáltica Impermeabilização Polyst
+  impermeabilizacao_cobertura    | univ     |     8.50E |    14.00E |    22.50E | m2   | Tela asfáltica betuminosa 4mm
+  impermeabilizacao_cobertura    | univ     |    16.99E |    14.00E |    30.99E | m2   | Tela asfáltica SBS 3kg/m2 AXTON
+  impermeabilizacao_wc           | univ     |    12.00E |    10.00E |    22.00E | m2   | Impermeabilização líquida poliuretano
+  impermeabilizacao_wc           | univ     |    14.50E |    10.00E |    24.50E | embalagem | Impermeabilizante líquido AXTON 5kg
+  impermeabilizacao_wc           | univ     |    15.00E |    10.00E |    25.00E | kg   | Impermeabilizante liquido para WCs e zonas humidas
+  impermeabilizacao_wc           | univ     |    32.89E |    10.00E |    42.89E | un   | Membrana Elástica Impermeabilização Revestidan Blu
+  impermeabilizacao_wc           | univ     |    66.90E |    10.00E |    76.90E | un   | Membrana Líquida Elástica Secagem Rápida Impermeab
+  subtelha                       | univ     |     1.05E |     5.00E |     6.05E | m2   | Membrana respirável AXTON 135g 75m2
+  subtelha                       | univ     |     3.50E |     5.00E |     8.50E | m2   | Membrana respirável / pára-vento
+
+==================================================================================================================================
+  Instalacao Gas
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  esquentador                    | univ     |  2100.00E |   100.00E |  2200.00E | vg   | Fornecimento e execucao de rede de gas natural com
+
+==================================================================================================================================
+  Isolamento
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  etics                          | base     |    38.00E |    25.00E |    63.00E | m2   | Sistema ETICS completo 60mm (EPS+cola+rede+reboco)
+  etics                          | media    |    42.00E |    25.00E |    67.00E | m2   | Sistema ETICS completo 80mm
+  etics                          | premium  |    48.00E |    25.00E |    73.00E | m2   | Sistema ETICS EPS Grafite 100mm (Grafitech) - prem
+  etics                          | univ     |    50.00E |    25.00E |    75.00E | m²   | ETICS
+  isolamento_acustico            | univ     |     5.50E |     4.00E |     9.50E | m2   | Isolamento acustico la mineral 50mm (paredes inter
+  isolamento_termico_cobertura   | premium  |    13.50E |     5.00E |    18.50E | m2   | Lã mineral rocha 150mm (cobertura)
+  isolamento_termico_cobertura   | univ     |     9.50E |     5.00E |    14.50E | m2   | Isolamento la rocha 100mm cobertura
+  isolamento_termico_parede      | base     |     4.20E |     4.00E |     8.20E | m2   | Lã Mineral Volcalis Alpha 50mm (Vol. Confort)
+  isolamento_termico_parede      | base     |     5.50E |     4.00E |     9.50E | m2   | Lã mineral rocha 50mm (parede)
+  isolamento_termico_parede      | media    |     7.80E |     4.00E |    11.80E | m2   | Lã mineral rocha 80mm (parede)
+  isolamento_termico_parede      | premium  |     9.50E |     4.00E |    13.50E | m2   | Lã mineral rocha 100mm (cobertura)
+  isolamento_termico_parede      | univ     |     4.50E |    25.00E |    29.50E | m2   | Poliestireno expandido EPS 40mm
+  isolamento_termico_parede      | univ     |     6.50E |    25.00E |    31.50E | m2   | Poliestireno expandido EPS 60mm
+  xps                            | univ     |     8.00E |     4.00E |    12.00E | m2   | Poliestireno extrudido XPS 40mm
+  xps                            | univ     |    11.50E |     4.00E |    15.50E | m2   | Poliestireno extrudido XPS 60mm
+
+==================================================================================================================================
+  Movimento de Terras
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  aterro                         | univ     |     8.00E |    12.00E |    20.00E | m3   | Aterro compactado com materiais seleccionados (mat
+  escavacao                      | univ     |     0.00E |    15.00E |    15.00E | m3   | Escavacao mecanica para caboucos fundacao
+  info_maquina_terras            | univ     |     0.00E |    80.00E |    80.00E | hora | [INFO - NAO SOMA NO ORCAMENTO] Custo maquina retro
+  transporte_vazadouro           | univ     |     3.00E |     7.00E |    10.00E | m3   | Transporte de terras sobrantes a vazadouro autoriz
+
+==================================================================================================================================
+  Muros e Vedacoes
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  reboco_muros                   | univ     |     6.00E |    10.00E |    16.00E | m2   | Reboco projectado para muros de vedacao (argamassa
+  reboco_muros_ext               | univ     |     8.00E |    14.00E |    22.00E | m2   | Reboco projectado exterior hidrofugado para muros 
+
+==================================================================================================================================
+  Perfis LSF
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  perfil_lsf                     | univ     |     2.40E |     6.00E |     8.40E | ml   | Guia U89 x 0.8mm galvanizado
+  perfil_lsf                     | univ     |     2.85E |     6.00E |     8.85E | ml   | Montante C89 x 0.8mm galvanizado
+  perfil_lsf                     | univ     |     3.80E |     6.00E |     9.80E | ml   | Guia U150 x 1.0mm galvanizado
+  perfil_lsf                     | univ     |     4.20E |     6.00E |    10.20E | ml   | Montante C150 x 1.0mm galvanizado
+  perfil_lsf                     | univ     |     5.10E |     6.00E |    11.10E | ml   | Guia U200 x 1.2mm galvanizado
+  perfil_lsf                     | univ     |     5.60E |     6.00E |    11.60E | ml   | Montante C200 x 1.2mm galvanizado
+
+==================================================================================================================================
+  Revestimentos
+==================================================================================================================================
+  MAPA_ITEM                      | GAMA     |  MATERIAL |        MO |     CUSTO | UN   | DESCRICAO
+  ------------------------------------------------------------------------------------------------------------------------
+  gesso_cartonado                | base     |     2.44E |    10.00E |    12.44E | m2   | Placa Gesso Cartonado Knauf Standard BA13
+  gesso_cartonado                | base     |     2.59E |    10.00E |    12.59E | m2   | Placa de gesso cartonado normal 13mm 2500 Progyp
+  gesso_cartonado                | base     |     3.50E |    10.00E |    13.50E | m2   | Placa Gesso Cartonado Anti-Fogo Gypfor Fire BA15
+  gesso_cartonado                | base     |     3.89E |    10.00E |    13.89E | m2   | Placa de gesso cartonado hidro 13mm 2600 Gypfor
+  gesso_cartonado                | media    |     4.49E |    10.00E |    14.49E | m2   | Placa de gesso cartonado fire 15mm 2500 Gypfor
+  gesso_cartonado                | media    |     4.59E |    10.00E |    14.59E | m2   | Placa de gesso cartonado Hidro 13mm 2000 Progyp
+  gesso_cartonado                | media    |     5.69E |    10.00E |    15.69E | m2   | Placa de gesso cartonado fire 15mm 2500 Progyp
+  gesso_cartonado                | media    |     5.80E |    10.00E |    15.80E | m2   | Placa gesso cartonado standard 12.5mm
+  gesso_cartonado                | premium  |     9.50E |    10.00E |    19.50E | m2   | Placa gesso cartonado fogo 15mm
+  gesso_cartonado_hidrofugo      | univ     |     4.17E |    10.00E |    14.17E | m2   | Placa Gesso Cartonado Knauf Hidrófuga H1 BA13
+  gesso_cartonado_hidrofugo      | univ     |     7.70E |    10.00E |    17.70E | un   | Placa Gesso Cartonado Hidrofugada Resistente Humid
+  gesso_cartonado_hidrofugo      | univ     |     8.20E |    10.00E |    18.20E | m2   | Placa gesso cartonado hidrófuga 12.5mm
+  osb                            | base     |     7.59E |     8.00E |    15.59E | m2   | Placa OSB 9-22MM Resistente à Humidade LSF Constru
+  osb                            | base     |     8.50E |     8.00E |    16.50E | m2   | Placa OSB3 12mm (2500x1250)
+  osb                            | media    |    11.84E |     8.00E |    19.84E | m2   | Placa OSB 9-22MM Resistente à Humidade LSF Constru
+  osb                            | media    |    11.84E |     8.00E |    19.84E | m2   | Placa OSB 9-30MM Resistente à Humidade LSF ...
+  osb                            | media    |    12.00E |     8.00E |    20.00E | m2   | Placa OSB3 18mm (2500x1250)
+  osb                            | media    |    15.99E |     8.00E |    23.99E | m2   | Placa osb3 9mm 2500x1250mm bb&f
+  osb                            | premium  |    21.89E |     8.00E |    29.89E | m2   | Placa 12mm 2500x1250 OSB3
+  osb                            | premium  |    21.89E |     8.00E |    29.89E | m2   | Placa OSB3 2500X1250x12 mm amarelo BB&F
+  parede_exterior_osb            | univ     |    18.00E |     8.00E |    26.00E | m2   | Revestimento estrutural parede exterior em OSB 12m
+  placa_cimenticia               | univ     |     8.00E |    12.00E |    20.00E | m2   | Placa Cimenticia Betopan Cinza Bruto - Mundimat
+  placa_cimenticia               | univ     |    14.00E |    12.00E |    26.00E | m2   | Placa fibrocimento 8mm
+  placa_cimenticia               | univ     |    18.29E |    12.00E |    30.29E | m2   | Placa Duripanel Cimentícia 12mm
+  placa_cimenticia               | univ     |    18.50E |    12.00E |    30.50E | m2   | Placa cimentícia exterior 12mm
+
+==================================================================================================================================
+  TOTAL: 171 produtos
+  MAPA_ITEMS distintos: 74

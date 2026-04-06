@@ -1,0 +1,138 @@
+{
+  "name": "Mapa de Quantidades - LSF Intelligence",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7d9e4f1a-5b2c-4e3d-8f1a-9b8c7d6e5f4a",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "quantidades",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "2c3d4e5f-6a7b-8c9d-0e1f-2a3b4c5d6e7f",
+      "name": "Webhook (Image Input)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        250,
+        500
+      ],
+      "webhookId": "mapa-quantidades-webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "contents",
+              "value": "={{ [\n  {\n    \"parts\": [\n      { \"text\": \"Analyze this floor plan image and extract the following technical data in strict JSON format:\\n- area_bruta (total built area in m2, number)\\n- area_util (useful interior area in m2, number)\\n- perimetro_ext (exterior perimeter in meters, number)\\n- perimetro_int (interior perimeter in meters, number)\\n- pisos (number of floors, integer)\\n- quartos (number of bedrooms, integer)\\n- wcs (number of bathrooms, integer)\\n- formato (rectangular, L-shaped, U-shaped, or irregular, string)\\n- janelas (count, integer)\\n- portas_int (count, integer)\\n- portas_ext (count, integer)\\n- cozinha_ml (linear meters of kitchen counter, number)\\n\\nUse typical architectural estimation if explicit values are missing. Do NOT include markdown formatting, just the raw JSON.\" },\n      { \"inline_data\": { \"mime_type\": \"image/jpeg\", \"data\": $json.body.image_base64 } }\n    ]\n  }\n] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8f9e0d1c-2b3a-4c5d-6e7f-8a9b0c1d2e3f",
+      "name": "Gemini Vision Analysis",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        500,
+        400
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gemini_api_key_header",
+          "name": "Gemini API Key Header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Import calculation logic\nconst mapaQuantidades = require('/home/node/.n8n/mapa_quantidades.js'); // Adjust path if needed or paste code content here for portability\n\n// Get Gemini response\nconst geminiText = $input.item.json.candidates[0].content.parts[0].text;\n\n// Parse JSON\nlet specs;\ntry {\n  // Clean markdown if present\n  const jsonStr = geminiText.replace(/```json/g, '').replace(/```/g, '').trim();\n  specs = JSON.parse(jsonStr);\n} catch (e) {\n  throw new Error('Failed to parse Gemini JSON: ' + geminiText);\n}\n\n// Calculate Budget\nconst orcamento = mapaQuantidades.gerarOrcamentoDetalhado(specs);\n\nreturn {\n  json: orcamento\n};"
+      },
+      "id": "3a4b5c6d-7e8f-9a0b-1c2d-3e4f5a6b7c8d",
+      "name": "Calculate Budget",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        750,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Gemini Vision Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook (Image Input)": {
+      "main": [
+        [
+          {
+            "node": "Gemini Vision Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Vision Analysis": {
+      "main": [
+        [
+          {
+            "node": "Calculate Budget",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Budget": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
