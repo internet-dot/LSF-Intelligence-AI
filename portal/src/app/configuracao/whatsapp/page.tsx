@@ -77,7 +77,7 @@ export default function WhatsAppPage() {
             <div className="text-center py-6">
               <h3 className="text-lg font-bold text-slate-900 mb-4">Leia o QR Code</h3>
               <div className="bg-white border-2 border-slate-100 rounded-2xl p-4 inline-block mb-6 shadow-lg">
-                <img src={`data:image/png;base64,${qrCode}`} alt="QR Code WhatsApp" className="w-56 h-56 sm:w-64 sm:h-64" />
+                <img src={qrCode?.startsWith('data:') ? qrCode : `data:image/png;base64,${qrCode}`} alt="QR Code WhatsApp" className="w-56 h-56 sm:w-64 sm:h-64" />
               </div>
               <div className="text-sm text-slate-500 space-y-1.5 max-w-xs mx-auto">
                 <p><span className="inline-flex w-5 h-5 bg-brand-50 text-brand-600 rounded-full text-xs items-center justify-center mr-2 font-bold">1</span>Abra o WhatsApp no telemovel</p>
