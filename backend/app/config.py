@@ -13,7 +13,7 @@ class Settings:
     STRIPE_SECRET_KEY: str = os.getenv("STRIPE_SECRET_KEY", "")
     STRIPE_WEBHOOK_SECRET: str = os.getenv("STRIPE_WEBHOOK_SECRET", "")
     RESEND_API_KEY: str = os.getenv("RESEND_API_KEY", "")
-    EMAIL_FROM: str = os.getenv("EMAIL_FROM", "Felipe SaaS <noreply@lsfbuilderpro.com>")
+    EMAIL_FROM: str = os.getenv("EMAIL_FROM", "LSF Builder Pro <noreply@lsfbuilderpro.com>")
     EVOLUTION_API_URL: str = os.getenv("EVOLUTION_API_URL", "")
     EVOLUTION_API_KEY: str = os.getenv("EVOLUTION_API_KEY", "")
     N8N_URL: str = os.getenv("N8N_URL", "")
