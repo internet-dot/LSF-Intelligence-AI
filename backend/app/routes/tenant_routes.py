@@ -203,13 +203,15 @@ async def whatsapp_status(tenant: dict = Depends(get_current_tenant)):
                 headers={"apikey": settings.EVOLUTION_GLOBAL_KEY},
             )
             if resp.status_code == 200:
-                state = resp.json().get("state", "unknown")
+                data = resp.json()
+                state = data.get("instance", {}).get("state") or data.get("state", "unknown")
                 if state == "open" and t["whatsapp_status"] != "connected":
                     execute(
                         "UPDATE tenants SET whatsapp_status = 'connected', updated_at = NOW() WHERE id = %s",
                         (tenant["id"],),
                     )
-                return {"status": state, "number": t.get("whatsapp_number")}
+                status = "connected" if state == "open" else state
+                return {"status": status, "number": t.get("whatsapp_number")}
     except Exception:
         pass
 
