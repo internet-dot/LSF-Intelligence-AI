@@ -16,6 +16,7 @@ class Settings:
     EMAIL_FROM: str = os.getenv("EMAIL_FROM", "LSF Builder Pro <noreply@lsfbuilderpro.com>")
     EVOLUTION_API_URL: str = os.getenv("EVOLUTION_API_URL", "")
     EVOLUTION_API_KEY: str = os.getenv("EVOLUTION_API_KEY", "")
+    EVOLUTION_GLOBAL_KEY: str = os.getenv("EVOLUTION_GLOBAL_KEY", os.getenv("EVOLUTION_API_KEY", ""))
     N8N_URL: str = os.getenv("N8N_URL", "")
     N8N_API_KEY: str = os.getenv("N8N_API_KEY", "")
     APP_URL: str = os.getenv("APP_URL", "https://app.lsfbuilderpro.com")

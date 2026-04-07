@@ -138,7 +138,7 @@ async def setup_whatsapp(tenant: dict = Depends(get_current_tenant)):
         # Create instance
         resp = await client.post(
             f"{settings.EVOLUTION_API_URL}/instance/create",
-            headers={"apikey": settings.EVOLUTION_API_KEY},
+            headers={"apikey": settings.EVOLUTION_GLOBAL_KEY},
             json={
                 "instanceName": instance_name,
                 "qrcode": True,
@@ -153,7 +153,7 @@ async def setup_whatsapp(tenant: dict = Depends(get_current_tenant)):
         # Configure webhook
         await client.put(
             f"{settings.EVOLUTION_API_URL}/webhook/set/{instance_name}",
-            headers={"apikey": settings.EVOLUTION_API_KEY},
+            headers={"apikey": settings.EVOLUTION_GLOBAL_KEY},
             json={
                 "url": f"{settings.N8N_URL}/webhook/tenant-router?tenant_id={tenant['id']}",
                 "webhook_by_events": True,
@@ -190,7 +190,7 @@ async def whatsapp_status(tenant: dict = Depends(get_current_tenant)):
         async with httpx.AsyncClient() as client:
             resp = await client.get(
                 f"{settings.EVOLUTION_API_URL}/instance/connectionState/{t['whatsapp_instance_id']}",
-                headers={"apikey": settings.EVOLUTION_API_KEY},
+                headers={"apikey": settings.EVOLUTION_GLOBAL_KEY},
             )
             if resp.status_code == 200:
                 state = resp.json().get("state", "unknown")
@@ -219,7 +219,7 @@ async def disconnect_whatsapp(tenant: dict = Depends(get_current_tenant)):
         async with httpx.AsyncClient() as client:
             await client.delete(
                 f"{settings.EVOLUTION_API_URL}/instance/logout/{t['whatsapp_instance_id']}",
-                headers={"apikey": settings.EVOLUTION_API_KEY},
+                headers={"apikey": settings.EVOLUTION_GLOBAL_KEY},
             )
     except Exception:
         pass
