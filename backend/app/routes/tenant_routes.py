@@ -135,10 +135,18 @@ async def setup_whatsapp(tenant: dict = Depends(get_current_tenant)):
     instance_name = f"tenant_{tenant['id']}"
 
     async with httpx.AsyncClient() as client:
+        headers = {"apikey": settings.EVOLUTION_GLOBAL_KEY, "Content-Type": "application/json"}
+
+        # Delete existing instance if any (handles "already in use" error)
+        await client.delete(
+            f"{settings.EVOLUTION_API_URL}/instance/delete/{instance_name}",
+            headers=headers,
+        )
+
         # Create instance
         resp = await client.post(
             f"{settings.EVOLUTION_API_URL}/instance/create",
-            headers={"apikey": settings.EVOLUTION_GLOBAL_KEY},
+            headers=headers,
             json={
                 "instanceName": instance_name,
                 "qrcode": True,
