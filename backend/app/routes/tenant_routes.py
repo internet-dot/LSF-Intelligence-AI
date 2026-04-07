@@ -134,14 +134,16 @@ async def setup_whatsapp(tenant: dict = Depends(get_current_tenant)):
     """Create Evolution API instance and return QR code."""
     instance_name = f"tenant_{tenant['id']}"
 
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=30.0) as client:
         headers = {"apikey": settings.EVOLUTION_GLOBAL_KEY, "Content-Type": "application/json"}
 
         # Delete existing instance if any (handles "already in use" error)
-        await client.delete(
+        del_resp = await client.delete(
             f"{settings.EVOLUTION_API_URL}/instance/delete/{instance_name}",
             headers=headers,
         )
+        if del_resp.status_code in (401, 403):
+            raise HTTPException(500, f"Evolution API auth failed (key issue). Delete status: {del_resp.status_code}")
 
         # Create instance
         resp = await client.post(
@@ -153,7 +155,7 @@ async def setup_whatsapp(tenant: dict = Depends(get_current_tenant)):
                 "integration": "WHATSAPP-BAILEYS",
             },
         )
-        if resp.status_code != 200 and resp.status_code != 201:
+        if resp.status_code not in (200, 201):
             raise HTTPException(400, f"Erro Evolution API: {resp.text}")
 
         instance_data = resp.json()
